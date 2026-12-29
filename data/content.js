@@ -12,8 +12,9 @@
  *     https://www.instagram.com/reel/SHORTCODE/
  *     or https://www.instagram.com/p/SHORTCODE/
  * - Add `poster` when a local thumbnail is available.
- * - Set `ageRestricted: true` when Instagram blocks the embed. Those tiles
- *   open Instagram instead of the lightbox.
+ * - If Instagram blocks an embed, replace that item with a self-hosted
+ *   `src`/`poster`/`label` video. If no hosted file is available, remove
+ *   the item so the grid does not keep a blank tile.
  * - Self-hosted items use `src`, `poster`, and `label`.
  * - `views` is unused on the page. Leave it null. Never invent a number.
  *
@@ -118,36 +119,9 @@ window.SITE_CONTENT = {
       poster: "/assets/videos/product-showcase-thumb.jpg",
     },
     {
-      permalink: "https://www.instagram.com/reel/DhWFtHevso-/",
-      views: null,
-      ageRestricted: true,
-    },
-    {
-      permalink: "https://www.instagram.com/reel/DfD8WXnMSWF/",
-      views: null,
-      ageRestricted: true,
-    },
-    {
       permalink: "https://www.instagram.com/reel/DbUAMzqy0OA/",
       poster: "/assets/videos/ig-DbUAMzqy0OA.jpg",
       views: null,
-    },
-    {
-      permalink: "https://www.instagram.com/reel/DecPc33TpbX/",
-      views: null,
-      ageRestricted: true,
-    },
-    {
-      // Resolved from https://www.instagram.com/share/EUEU2h6aF
-      permalink: "https://www.instagram.com/reel/DhR2fsAN4zm/",
-      views: null,
-      ageRestricted: true,
-    },
-    {
-      // Resolved from https://www.instagram.com/share/GIFptp0_2
-      permalink: "https://www.instagram.com/reel/DfTKjJLNxUF/",
-      views: null,
-      ageRestricted: true,
     },
     {
       permalink: "https://www.instagram.com/reel/Dhgok6UzNsk/",
