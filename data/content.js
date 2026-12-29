@@ -43,11 +43,12 @@
  */
 window.SITE_CONTENT = {
   offer: {
-    cta: "Get a free sample video",
-    reassurance:
-      "One free video about your biggest struggle.",
+    cta: "Book a free 10-min strategy session",
+    ctaShort: "Free strategy call",
+    ctaHeaderShort: "Free session",
+    reassurance: "Quick call. Pick my brain. Leave with a game plan.",
     mailto:
-      "mailto:danny@waxxbrandz.com?subject=Free%20sample%20video&body=Hi%20Danny%2C%20I%27d%20like%20the%20free%20sample%20video.%20My%20biggest%20struggle%20right%20now%20is%3A%20",
+      "mailto:danny@waxxbrandz.com?subject=Free%20strategy%20session&body=Hi%20Danny%2C%20I%27d%20like%20to%20book%20a%20free%2010-minute%20strategy%20session.",
   },
 
   heroReel: {

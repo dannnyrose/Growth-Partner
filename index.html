@@ -6,7 +6,7 @@
     <title>Danny Rose | Growth Partner & Content Creator, Orange County</title>
     <meta
       name="description"
-      content="Danny Rose is an Orange County growth partner and video content creator. Watch the work, then get one free sample video about your biggest struggle. 100M+ views generated."
+      content="Danny Rose is an Orange County growth partner and video content creator. Watch the work, then book a free 10-minute strategy session. 100M+ views generated."
     />
     <meta name="author" content="Danny Rose" />
     <meta name="theme-color" content="#0b0b0b" />
@@ -94,7 +94,7 @@
           <span class="brand-mark">DR</span>
           <span class="brand-name">Danny Rose</span>
         </a>
-        <a class="btn btn-small js-offer" href="mailto:danny@waxxbrandz.com?subject=Free%20sample%20video">Get a free sample video</a>
+        <a class="btn btn-small js-offer js-offer-header" href="mailto:danny@waxxbrandz.com?subject=Free%20strategy%20session">Book a free 10-min strategy session</a>
       </div>
     </header>
 
@@ -109,12 +109,12 @@
             </h1>
             <p class="hero-lead">
               Strategy, visuals, and aesthetic for restaurants, personal brands, entrepreneurs, and coaches.
-              Watch the work, then get one free sample video about your biggest struggle.
+              Watch the work, then book a free 10-minute strategy session.
             </p>
             <div class="hero-actions">
-              <a class="btn js-offer" id="hero-cta" href="mailto:danny@waxxbrandz.com?subject=Free%20sample%20video">Get a free sample video</a>
+              <a class="btn js-offer" id="hero-cta" href="mailto:danny@waxxbrandz.com?subject=Free%20strategy%20session">Book a free 10-min strategy session</a>
             </div>
-            <p class="cta-note js-offer-note">One free video about your biggest struggle.</p>
+            <p class="cta-note js-offer-note">Quick call. Pick my brain. Leave with a game plan.</p>
           </div>
           <div class="hero-reel work-card" id="hero-reel" data-embed-state="fallback">
             <p class="hero-reel-label">Recent client reel. Press play.</p>
@@ -157,7 +157,7 @@
             <p class="eyebrow">The work</p>
             <h2>Reels that stop the scroll.</h2>
             <p class="section-lead">
-              Recent video for brands that need to be seen. Tap a reel to watch it.
+              Recent video for brands that need to be seen. Tap a thumbnail to watch.
             </p>
           </div>
           <div class="work-filters" id="work-filters" role="tablist" aria-label="Filter featured work"></div>
@@ -191,8 +191,8 @@
           </div>
           <div class="case-grid" id="case-grid"></div>
           <div class="section-cta">
-            <a class="btn js-offer" href="mailto:danny@waxxbrandz.com?subject=Free%20sample%20video">Get a free sample video</a>
-            <p class="cta-note js-offer-note">One free video about your biggest struggle.</p>
+            <a class="btn js-offer" href="mailto:danny@waxxbrandz.com?subject=Free%20strategy%20session">Book a free 10-min strategy session</a>
+            <p class="cta-note js-offer-note">Quick call. Pick my brain. Leave with a game plan.</p>
           </div>
         </div>
       </section>
@@ -262,16 +262,16 @@
       <section class="contact" id="contact">
         <div class="wrap contact-panel">
           <p class="eyebrow">Start here</p>
-          <h2>Get one free video about the struggle costing you customers.</h2>
+          <h2>Book a free 10-minute strategy session.</h2>
           <p class="section-lead">
             Orange County entrepreneurs: realtors, med spas, coaches, restaurants, founders.
-            Tell me the problem. I’ll shoot the sample.
+            Pick my brain. I’ll give you a brief creative strategy.
           </p>
-          <a class="btn btn-wide js-offer" href="mailto:danny@waxxbrandz.com?subject=Free%20sample%20video">
-            Get a free sample video
+          <a class="btn btn-wide js-offer" href="mailto:danny@waxxbrandz.com?subject=Free%20strategy%20session">
+            Book a free 10-min strategy session
           </a>
+          <p class="cta-note js-offer-note">Quick call. Pick my brain. Leave with a game plan.</p>
           <p class="proof-line">100M+ views · 4+ years · Restaurants, personal brands, entrepreneurs, and coaches</p>
-          <p class="cta-note js-offer-note">One free video about your biggest struggle.</p>
           <div class="contact-methods">
             <a class="contact-method" href="mailto:danny@waxxbrandz.com">
               <span>Email</span>
@@ -297,9 +297,36 @@
       </div>
     </footer>
 
-    <a class="mobile-cta js-offer" href="mailto:danny@waxxbrandz.com?subject=Free%20sample%20video">
-      Get a free sample video
+    <a class="mobile-cta js-offer js-offer-short" href="mailto:danny@waxxbrandz.com?subject=Free%20strategy%20session">
+      Free strategy call
     </a>
+
+    <div class="reel-lightbox" id="reel-lightbox" hidden>
+      <div class="reel-lightbox-backdrop" data-close-lightbox></div>
+      <div
+        class="reel-lightbox-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="reel-lightbox-title"
+      >
+        <button class="reel-lightbox-close" type="button" data-close-lightbox>
+          Close
+        </button>
+        <p class="reel-lightbox-kicker">Watch the reel</p>
+        <h2 id="reel-lightbox-title">Reel</h2>
+        <div class="reel-lightbox-player" id="reel-lightbox-player"></div>
+        <p class="reel-lightbox-fallback" id="reel-lightbox-fallback" hidden>
+          This reel needs Instagram to play, including age-restricted posts.
+        </p>
+        <a
+          class="btn"
+          id="reel-lightbox-instagram"
+          href="https://www.instagram.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Watch on Instagram</a>
+      </div>
+    </div>
 
     <script src="/data/content.js"></script>
     <script src="/js/app.js"></script>

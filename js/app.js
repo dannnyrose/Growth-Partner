@@ -5,8 +5,14 @@
   const statsGrid = document.getElementById("stats-grid");
   const workFilters = document.getElementById("work-filters");
   const workGroups = document.getElementById("work-groups");
+  const lightbox = document.getElementById("reel-lightbox");
+  const lightboxTitle = document.getElementById("reel-lightbox-title");
+  const lightboxPlayer = document.getElementById("reel-lightbox-player");
+  const lightboxFallback = document.getElementById("reel-lightbox-fallback");
+  const lightboxInstagram = document.getElementById("reel-lightbox-instagram");
   let activeFilter = "all";
   let embedScriptRequested = false;
+  let lastFocus = null;
 
   function offer() {
     return content.offer || {};
@@ -14,8 +20,15 @@
 
   function applyOffer() {
     const current = offer();
+    const compactHeader = window.matchMedia("(max-width: 719px)").matches;
     document.querySelectorAll(".js-offer").forEach(function (link) {
-      if (current.cta) link.textContent = current.cta;
+      if (link.classList.contains("js-offer-short") && current.ctaShort) {
+        link.textContent = current.ctaShort;
+      } else if (link.classList.contains("js-offer-header") && compactHeader && current.ctaHeaderShort) {
+        link.textContent = current.ctaHeaderShort;
+      } else if (current.cta) {
+        link.textContent = current.cta;
+      }
       if (current.mailto) link.setAttribute("href", current.mailto);
     });
     document.querySelectorAll(".js-offer-note").forEach(function (note) {
@@ -143,29 +156,12 @@
     return (item && item.permalink ? String(item.permalink) : "").split("?")[0];
   }
 
-  function createFallback(permalink, index) {
-    const fallback = document.createElement("div");
-    fallback.className = "fallback-card";
+  function isSafePermalink(url) {
+    return /^https:\/\/www\.instagram\.com\/(reel|p)\/[A-Za-z0-9_-]+\/?$/.test(url);
+  }
 
-    const kicker = document.createElement("p");
-    kicker.className = "fallback-kicker";
-    kicker.textContent = "Instagram reel";
-
-    const title = document.createElement("h3");
-    title.textContent = "Reel " + String(index + 1).padStart(2, "0");
-
-    const copy = document.createElement("p");
-    copy.textContent = "Watch this reel on Instagram.";
-
-    const button = document.createElement("a");
-    button.className = "btn";
-    button.href = permalink;
-    button.target = "_blank";
-    button.rel = "noopener noreferrer";
-    button.textContent = "Watch on Instagram";
-
-    fallback.append(kicker, title, copy, button);
-    return fallback;
+  function embedUrlFrom(permalink) {
+    return permalink.replace(/\/?$/, "/") + "embed/";
   }
 
   function createEmbed(permalink, captioned) {
@@ -211,12 +207,6 @@
     card.dataset.embedState = "embed";
   }
 
-  function cardInViewport(card) {
-    if (!cardIsVisible(card)) return false;
-    const rect = card.getBoundingClientRect();
-    return rect.bottom > 80 && rect.top < window.innerHeight + 240;
-  }
-
   function withEmbedVisible(card, fn) {
     const slot = card.querySelector(".embed-slot");
     if (!slot) return fn(null);
@@ -234,42 +224,6 @@
     });
   }
 
-  function createWorkCard(item, index) {
-    const permalink = permalinkFrom(item);
-    if (!permalink) return null;
-
-    const card = document.createElement("article");
-    card.className = "work-card reveal";
-    card.dataset.embedState = "pending";
-    card.dataset.permalink = permalink;
-    card.dataset.index = String(index);
-
-    if (item.views) {
-      const badge = document.createElement("span");
-      badge.className = "view-badge";
-      badge.textContent = item.views + " views";
-      card.appendChild(badge);
-    }
-
-    const slot = document.createElement("div");
-    slot.className = "embed-slot is-waiting";
-    card.appendChild(slot);
-
-    const fallback = createFallback(permalink, index);
-    card.appendChild(fallback);
-    card.dataset.embedState = "fallback";
-
-    const openLink = document.createElement("a");
-    openLink.className = "work-link";
-    openLink.href = permalink;
-    openLink.target = "_blank";
-    openLink.rel = "noopener noreferrer";
-    openLink.textContent = "Open on Instagram";
-    card.appendChild(openLink);
-
-    return card;
-  }
-
   function hydrateCard(card) {
     if (!card || card.dataset.hydrated === "true") return;
     const permalink = card.dataset.permalink;
@@ -278,8 +232,7 @@
     const slot = card.querySelector(".embed-slot");
     if (!slot) return;
 
-    const captioned = card.id !== "hero-reel";
-    const embed = createEmbed(permalink, captioned);
+    const embed = createEmbed(permalink, false);
     if (card.dataset.embedState !== "embed") embed.classList.add("is-waiting");
     slot.replaceWith(embed);
     card.dataset.hydrated = "true";
@@ -329,23 +282,6 @@
       const show = activeFilter === "all" || group.dataset.group === activeFilter;
       group.hidden = !show;
     });
-
-    processVisibleEmbeds();
-    recheckVisibleEmbeds();
-    watchVisibleCards();
-  }
-
-  function cardIsVisible(card) {
-    return Boolean(card && card.offsetParent !== null);
-  }
-
-  function recheckVisibleEmbeds() {
-    const cards = Array.prototype.slice.call(document.querySelectorAll(".work-card"));
-    cards.forEach(function (card) {
-      if (!cardIsVisible(card)) return;
-      if (embedLooksReady(card)) showEmbed(card);
-    });
-    watchVisibleCards();
   }
 
   function renderFilters(groups) {
@@ -374,6 +310,60 @@
     });
   }
 
+  function createThumb(item, index, groupLabel) {
+    const permalink = permalinkFrom(item);
+    if (!permalink || !isSafePermalink(permalink)) return null;
+
+    const label = "Reel " + String(index + 1).padStart(2, "0");
+    const link = document.createElement("a");
+    link.className = "work-thumb reveal";
+    link.href = permalink;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.dataset.permalink = permalink;
+    link.dataset.label = label;
+    link.setAttribute(
+      "aria-label",
+      "Play " + label + (groupLabel ? " from " + groupLabel : "")
+    );
+
+    const frame = document.createElement("span");
+    frame.className = "work-thumb-frame";
+
+    if (item.poster) {
+      const poster = document.createElement("img");
+      poster.className = "work-thumb-poster";
+      poster.src = item.poster;
+      poster.alt = "";
+      frame.appendChild(poster);
+    }
+
+    const play = document.createElement("span");
+    play.className = "work-thumb-play";
+    play.setAttribute("aria-hidden", "true");
+    frame.appendChild(play);
+
+    const caption = document.createElement("span");
+    caption.className = "work-thumb-label";
+    caption.textContent = item.views ? item.views + " views" : label;
+    frame.appendChild(caption);
+
+    if (item.views) {
+      const badge = document.createElement("span");
+      badge.className = "view-badge";
+      badge.textContent = item.views + " views";
+      frame.appendChild(badge);
+    }
+
+    link.append(frame);
+    link.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openLightbox(permalink, label, link);
+    });
+    return link;
+  }
+
   function renderWork() {
     const groups = groupsFromContent();
     if (!workGroups || !groups.length) return;
@@ -395,8 +385,8 @@
       grid.className = "work-grid";
 
       (group.items || []).forEach(function (item, index) {
-        const card = createWorkCard(item, index);
-        if (card) grid.appendChild(card);
+        const thumb = createThumb(item, index, group.label);
+        if (thumb) grid.appendChild(thumb);
       });
 
       section.appendChild(grid);
@@ -410,16 +400,9 @@
     }
   }
 
-  function settleCard(card) {
-    if (embedLooksReady(card)) {
-      showEmbed(card);
-      return;
-    }
-    if (card.dataset.embedState !== "embed") showFallback(card);
-  }
-
-  function watchCard(card) {
-    if (!card || !cardIsVisible(card)) return;
+  function watchHero() {
+    const card = document.getElementById("hero-reel");
+    if (!card || card.hidden) return;
     hydrateCard(card);
     requestEmbedScript();
     if (embedLooksReady(card)) {
@@ -441,16 +424,11 @@
       if (Date.now() - started > 12000) {
         window.clearInterval(timer);
         card.dataset.watching = "done";
-        settleCard(card);
+        if (!embedLooksReady(card) && card.dataset.embedState !== "embed") {
+          showFallback(card);
+        }
       }
     }, 400);
-  }
-
-  function watchVisibleCards() {
-    const cards = Array.prototype.slice.call(document.querySelectorAll(".work-card"));
-    cards.forEach(function (card) {
-      if (cardInViewport(card) || card.id === "hero-reel") watchCard(card);
-    });
   }
 
   function requestEmbedScript() {
@@ -465,44 +443,76 @@
     script.async = true;
     script.onload = function () {
       processVisibleEmbeds();
-      watchVisibleCards();
+      watchHero();
     };
     script.onerror = function () {
-      document.querySelectorAll(".work-card").forEach(function (card) {
-        if (card.dataset.hydrated === "true") showFallback(card);
-      });
+      const card = document.getElementById("hero-reel");
+      if (card) showFallback(card);
     };
     document.body.appendChild(script);
   }
 
-  function loadInstagramEmbeds() {
-    const cards = Array.prototype.slice.call(document.querySelectorAll(".work-card"));
-    if (!cards.length) return;
+  function lightboxIsOpen() {
+    return Boolean(lightbox && !lightbox.hidden);
+  }
 
-    const hero = document.getElementById("hero-reel");
-    if (hero) watchCard(hero);
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    document.body.classList.remove("lightbox-open");
+    if (lightboxPlayer) lightboxPlayer.innerHTML = "";
+    if (lightboxFallback) lightboxFallback.hidden = true;
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    lastFocus = null;
+  }
 
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) watchCard(entry.target);
-          });
-        },
-        { rootMargin: "280px 0px", threshold: 0.01 }
-      );
-      cards.forEach(function (card) {
-        observer.observe(card);
-      });
-    } else {
-      watchVisibleCards();
+  function showLightboxFallback() {
+    if (lightboxFallback) lightboxFallback.hidden = false;
+  }
+
+  function openLightbox(permalink, label, trigger) {
+    if (!lightbox || !lightboxPlayer || !isSafePermalink(permalink)) {
+      window.open(permalink, "_blank", "noopener,noreferrer");
+      return;
     }
 
-    window.setInterval(function () {
-      document.querySelectorAll(".work-card").forEach(function (card) {
-        if (embedLooksReady(card)) showEmbed(card);
-      });
-    }, 800);
+    lastFocus = trigger || document.activeElement;
+    lightbox.hidden = false;
+    document.body.classList.add("lightbox-open");
+    if (lightboxTitle) lightboxTitle.textContent = label || "Reel";
+    if (lightboxInstagram) lightboxInstagram.href = permalink;
+    if (lightboxFallback) lightboxFallback.hidden = true;
+    lightboxPlayer.innerHTML = "";
+
+    const iframe = document.createElement("iframe");
+    iframe.className = "reel-lightbox-iframe";
+    iframe.src = embedUrlFrom(permalink);
+    iframe.title = (label || "Reel") + " on Instagram";
+    iframe.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; picture-in-picture");
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.loading = "eager";
+    lightboxPlayer.appendChild(iframe);
+
+    iframe.addEventListener("error", showLightboxFallback);
+
+    const closeButton = lightbox.querySelector(".reel-lightbox-close");
+    if (closeButton) closeButton.focus();
+  }
+
+  function setupLightbox() {
+    if (!lightbox) return;
+
+    lightbox.querySelectorAll("[data-close-lightbox]").forEach(function (node) {
+      node.addEventListener("click", closeLightbox);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (!lightboxIsOpen()) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeLightbox();
+      }
+    });
   }
 
   function setupReveal() {
@@ -556,12 +566,14 @@
   }
 
   applyOffer();
+  window.addEventListener("resize", applyOffer);
   renderStats();
   renderHeroReel();
   renderWork();
   renderCases();
   renderTestimonials();
-  loadInstagramEmbeds();
+  watchHero();
+  setupLightbox();
   setupReveal();
   setupMobileCta();
 })();

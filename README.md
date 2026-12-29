@@ -1,6 +1,6 @@
 # Danny Rose — Growth Partner
 
-Mobile-first portfolio landing page for cold outreach. Prospects open it from email, watch the work, and request one free sample video.
+Mobile-first portfolio landing page for cold outreach. Prospects open it from email, watch the work, and book a free 10-minute strategy session.
 
 ## Update featured work, views, and stats
 
