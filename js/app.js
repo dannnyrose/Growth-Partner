@@ -3,15 +3,12 @@
   if (!content) return;
 
   const statsGrid = document.getElementById("stats-grid");
-  const workFilters = document.getElementById("work-filters");
-  const workGroups = document.getElementById("work-groups");
+  const workGrid = document.getElementById("work-grid");
   const lightbox = document.getElementById("reel-lightbox");
   const lightboxTitle = document.getElementById("reel-lightbox-title");
   const lightboxPlayer = document.getElementById("reel-lightbox-player");
   const lightboxFallback = document.getElementById("reel-lightbox-fallback");
   const lightboxInstagram = document.getElementById("reel-lightbox-instagram");
-  let activeFilter = "all";
-  let embedScriptRequested = false;
   let lastFocus = null;
 
   function offer() {
@@ -160,177 +157,109 @@
     return /^https:\/\/www\.instagram\.com\/(reel|p)\/[A-Za-z0-9_-]+\/?$/.test(url);
   }
 
+  function isSafeAsset(url) {
+    return /^\/assets\/[A-Za-z0-9._/-]+$/.test(url);
+  }
+
+  function hostedSrc(item) {
+    return item && item.src ? String(item.src) : "";
+  }
+
   function embedUrlFrom(permalink) {
     return permalink.replace(/\/?$/, "/") + "embed/";
   }
 
-  function createEmbed(permalink, captioned) {
-    const slot = document.createElement("div");
-    slot.className = "embed-slot";
+  function createCleanPlayer(permalink) {
+    const player = document.createElement("div");
+    player.className = "clean-player";
 
-    const quote = document.createElement("blockquote");
-    quote.className = "instagram-media";
-    quote.setAttribute("data-instgrm-permalink", permalink);
-    quote.setAttribute("data-instgrm-version", "14");
-    if (captioned) quote.setAttribute("data-instgrm-captioned", "");
-
-    const link = document.createElement("a");
-    link.href = permalink;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "View this reel on Instagram";
-
-    quote.appendChild(link);
-    slot.appendChild(quote);
-    return slot;
+    const iframe = document.createElement("iframe");
+    iframe.className = "clean-player-iframe";
+    iframe.src = embedUrlFrom(permalink);
+    iframe.title = "Video";
+    iframe.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; picture-in-picture");
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.loading = "eager";
+    player.appendChild(iframe);
+    return player;
   }
 
-  function showFallback(card) {
-    const embed = card.querySelector(".embed-slot");
-    const fallback = card.querySelector(".fallback-card");
-    if (embed) {
-      embed.hidden = false;
-      embed.classList.add("is-waiting");
-    }
-    if (fallback) fallback.hidden = false;
-    card.dataset.embedState = "fallback";
-  }
+  function createNativePlayer(item) {
+    const player = document.createElement("div");
+    player.className = "clean-player clean-player-native";
 
-  function showEmbed(card) {
-    const embed = card.querySelector(".embed-slot");
-    const fallback = card.querySelector(".fallback-card");
-    if (embed) {
-      embed.hidden = false;
-      embed.classList.remove("is-waiting");
-    }
-    if (fallback) fallback.hidden = true;
-    card.dataset.embedState = "embed";
-  }
-
-  function withEmbedVisible(card, fn) {
-    const slot = card.querySelector(".embed-slot");
-    if (!slot) return fn(null);
-    const wasHidden = slot.hidden;
-    if (wasHidden) slot.hidden = false;
-    const result = fn(slot);
-    if (wasHidden && card.dataset.embedState !== "embed") slot.hidden = true;
-    return result;
-  }
-
-  function embedLooksReady(card) {
-    return withEmbedVisible(card, function (slot) {
-      const iframe = slot && slot.querySelector("iframe");
-      return Boolean(iframe && iframe.offsetHeight > 80);
-    });
-  }
-
-  function hydrateCard(card) {
-    if (!card || card.dataset.hydrated === "true") return;
-    const permalink = card.dataset.permalink;
-    if (!permalink) return;
-
-    const slot = card.querySelector(".embed-slot");
-    if (!slot) return;
-
-    const embed = createEmbed(permalink, false);
-    if (card.dataset.embedState !== "embed") embed.classList.add("is-waiting");
-    slot.replaceWith(embed);
-    card.dataset.hydrated = "true";
+    const video = document.createElement("video");
+    video.className = "clean-player-video";
+    video.src = item.src;
+    if (item.poster && isSafeAsset(item.poster)) video.poster = item.poster;
+    video.controls = true;
+    video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("preload", "metadata");
+    video.setAttribute("controlslist", "nodownload");
+    player.appendChild(video);
+    return player;
   }
 
   function renderHeroReel() {
     const card = document.getElementById("hero-reel");
+    const player = document.getElementById("hero-player");
     const reel = content.heroReel;
     if (!card) return;
-    if (!reel || !reel.permalink) {
+    if (!reel || !reel.permalink || !isSafePermalink(permalinkFrom(reel))) {
       card.hidden = true;
       return;
     }
 
     const permalink = permalinkFrom(reel);
     card.dataset.permalink = permalink;
-    card.classList.add("work-card");
+    if (player) {
+      player.innerHTML = "";
+      player.appendChild(createCleanPlayer(permalink));
+    }
 
     const fallbackLink = document.getElementById("hero-fallback-link");
     if (fallbackLink) fallbackLink.href = permalink;
-
-    const label = card.querySelector(".hero-reel-label");
-    if (label && reel.label) label.textContent = reel.label;
   }
 
-  function groupsFromContent() {
+  function videosFromContent() {
+    if (Array.isArray(content.videos) && content.videos.length) {
+      return content.videos;
+    }
     if (Array.isArray(content.featuredGroups) && content.featuredGroups.length) {
-      return content.featuredGroups;
+      return content.featuredGroups.reduce(function (list, group) {
+        return list.concat(group.items || []);
+      }, []);
     }
     if (Array.isArray(content.featured) && content.featured.length) {
-      return [{ id: "featured", label: "Featured", items: content.featured }];
+      return content.featured;
     }
     return [];
   }
 
-  function setFilter(nextFilter) {
-    activeFilter = nextFilter;
-    const buttons = workFilters ? workFilters.querySelectorAll(".work-filter") : [];
-    buttons.forEach(function (button) {
-      const selected = button.dataset.filter === activeFilter;
-      button.classList.toggle("is-active", selected);
-      button.setAttribute("aria-selected", selected ? "true" : "false");
-    });
-
-    const groups = workGroups ? workGroups.querySelectorAll(".work-group") : [];
-    groups.forEach(function (group) {
-      const show = activeFilter === "all" || group.dataset.group === activeFilter;
-      group.hidden = !show;
-    });
-  }
-
-  function renderFilters(groups) {
-    if (!workFilters) return;
-    workFilters.innerHTML = "";
-
-    const options = [{ id: "all", label: "All work" }].concat(
-      groups.map(function (group) {
-        return { id: group.id, label: group.label };
-      })
-    );
-
-    options.forEach(function (option) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "work-filter";
-      button.dataset.filter = option.id;
-      button.setAttribute("role", "tab");
-      button.setAttribute("aria-selected", option.id === "all" ? "true" : "false");
-      button.textContent = option.label;
-      if (option.id === "all") button.classList.add("is-active");
-      button.addEventListener("click", function () {
-        setFilter(option.id);
-      });
-      workFilters.appendChild(button);
-    });
-  }
-
-  function createThumb(item, index, groupLabel) {
+  function createThumb(item, index) {
+    const src = hostedSrc(item);
     const permalink = permalinkFrom(item);
-    if (!permalink || !isSafePermalink(permalink)) return null;
+    const hosted = Boolean(src && isSafeAsset(src));
+    if (!hosted && (!permalink || !isSafePermalink(permalink))) return null;
 
-    const label = "Reel " + String(index + 1).padStart(2, "0");
+    const label = item.label || "Reel " + String(index + 1).padStart(2, "0");
     const link = document.createElement("a");
     link.className = "work-thumb reveal";
-    link.href = permalink;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.dataset.permalink = permalink;
+    link.href = hosted ? src : permalink;
+    if (!hosted) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
     link.dataset.label = label;
-    link.setAttribute(
-      "aria-label",
-      "Play " + label + (groupLabel ? " from " + groupLabel : "")
-    );
+    if (hosted) link.dataset.src = src;
+    else link.dataset.permalink = permalink;
+    link.setAttribute("aria-label", "Play " + label);
 
     const frame = document.createElement("span");
     frame.className = "work-thumb-frame";
 
-    if (item.poster) {
+    if (item.poster && isSafeAsset(item.poster)) {
       const poster = document.createElement("img");
       poster.className = "work-thumb-poster";
       poster.src = item.poster;
@@ -343,113 +272,27 @@
     play.setAttribute("aria-hidden", "true");
     frame.appendChild(play);
 
-    const caption = document.createElement("span");
-    caption.className = "work-thumb-label";
-    caption.textContent = item.views ? item.views + " views" : label;
-    frame.appendChild(caption);
-
-    if (item.views) {
-      const badge = document.createElement("span");
-      badge.className = "view-badge";
-      badge.textContent = item.views + " views";
-      frame.appendChild(badge);
-    }
-
     link.append(frame);
     link.addEventListener("click", function (event) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!hosted && item.ageRestricted && permalink) {
+        return;
+      }
       event.preventDefault();
-      openLightbox(permalink, label, link);
+      openLightbox(item, label, link);
     });
     return link;
   }
 
   function renderWork() {
-    const groups = groupsFromContent();
-    if (!workGroups || !groups.length) return;
+    const videos = videosFromContent();
+    if (!workGrid || !videos.length) return;
 
-    renderFilters(groups);
-    workGroups.innerHTML = "";
-
-    groups.forEach(function (group) {
-      const section = document.createElement("section");
-      section.className = "work-group";
-      section.dataset.group = group.id;
-
-      const heading = document.createElement("h3");
-      heading.className = "work-group-title";
-      heading.textContent = group.label;
-      section.appendChild(heading);
-
-      const grid = document.createElement("div");
-      grid.className = "work-grid";
-
-      (group.items || []).forEach(function (item, index) {
-        const thumb = createThumb(item, index, group.label);
-        if (thumb) grid.appendChild(thumb);
-      });
-
-      section.appendChild(grid);
-      workGroups.appendChild(section);
+    workGrid.innerHTML = "";
+    videos.forEach(function (item, index) {
+      const thumb = createThumb(item, index);
+      if (thumb) workGrid.appendChild(thumb);
     });
-  }
-
-  function processVisibleEmbeds() {
-    if (window.instgrm && window.instgrm.Embeds && window.instgrm.Embeds.process) {
-      window.instgrm.Embeds.process();
-    }
-  }
-
-  function watchHero() {
-    const card = document.getElementById("hero-reel");
-    if (!card || card.hidden) return;
-    hydrateCard(card);
-    requestEmbedScript();
-    if (embedLooksReady(card)) {
-      showEmbed(card);
-      return;
-    }
-    if (card.dataset.embedState !== "embed") showFallback(card);
-    if (card.dataset.watching === "true") return;
-    card.dataset.watching = "true";
-
-    const started = Date.now();
-    const timer = window.setInterval(function () {
-      processVisibleEmbeds();
-      if (embedLooksReady(card)) {
-        window.clearInterval(timer);
-        showEmbed(card);
-        return;
-      }
-      if (Date.now() - started > 12000) {
-        window.clearInterval(timer);
-        card.dataset.watching = "done";
-        if (!embedLooksReady(card) && card.dataset.embedState !== "embed") {
-          showFallback(card);
-        }
-      }
-    }, 400);
-  }
-
-  function requestEmbedScript() {
-    if (embedScriptRequested) {
-      processVisibleEmbeds();
-      return;
-    }
-    embedScriptRequested = true;
-
-    const script = document.createElement("script");
-    script.src = "https://www.instagram.com/embed.js";
-    script.async = true;
-    script.onload = function () {
-      processVisibleEmbeds();
-      watchHero();
-    };
-    script.onerror = function () {
-      const card = document.getElementById("hero-reel");
-      if (card) showFallback(card);
-    };
-    document.body.appendChild(script);
   }
 
   function lightboxIsOpen() {
@@ -460,7 +303,11 @@
     if (!lightbox) return;
     lightbox.hidden = true;
     document.body.classList.remove("lightbox-open");
-    if (lightboxPlayer) lightboxPlayer.innerHTML = "";
+    if (lightboxPlayer) {
+      const playing = lightboxPlayer.querySelector("video");
+      if (playing) playing.pause();
+      lightboxPlayer.innerHTML = "";
+    }
     if (lightboxFallback) lightboxFallback.hidden = true;
     if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
     lastFocus = null;
@@ -470,30 +317,44 @@
     if (lightboxFallback) lightboxFallback.hidden = false;
   }
 
-  function openLightbox(permalink, label, trigger) {
-    if (!lightbox || !lightboxPlayer || !isSafePermalink(permalink)) {
-      window.open(permalink, "_blank", "noopener,noreferrer");
+  function openLightbox(item, label, trigger) {
+    const src = hostedSrc(item);
+    const permalink = permalinkFrom(item);
+    const hosted = Boolean(src && isSafeAsset(src));
+    if (!lightbox || !lightboxPlayer || (!hosted && !isSafePermalink(permalink))) {
+      if (permalink) window.open(permalink, "_blank", "noopener,noreferrer");
       return;
     }
 
     lastFocus = trigger || document.activeElement;
     lightbox.hidden = false;
     document.body.classList.add("lightbox-open");
-    if (lightboxTitle) lightboxTitle.textContent = label || "Reel";
-    if (lightboxInstagram) lightboxInstagram.href = permalink;
+    if (lightboxTitle) lightboxTitle.textContent = label || "Video";
+    if (lightboxInstagram) {
+      lightboxInstagram.href = hosted ? src : permalink;
+      lightboxInstagram.hidden = hosted;
+      lightboxInstagram.textContent = hosted ? "Open video" : "Watch on Instagram";
+    }
     if (lightboxFallback) lightboxFallback.hidden = true;
     lightboxPlayer.innerHTML = "";
 
-    const iframe = document.createElement("iframe");
-    iframe.className = "reel-lightbox-iframe";
-    iframe.src = embedUrlFrom(permalink);
-    iframe.title = (label || "Reel") + " on Instagram";
-    iframe.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; picture-in-picture");
-    iframe.setAttribute("allowfullscreen", "");
-    iframe.loading = "eager";
-    lightboxPlayer.appendChild(iframe);
-
-    iframe.addEventListener("error", showLightboxFallback);
+    if (hosted) {
+      const player = createNativePlayer(item);
+      lightboxPlayer.appendChild(player);
+      const video = player.querySelector("video");
+      if (video) {
+        video.play().catch(function () {});
+      }
+    } else {
+      lightboxPlayer.appendChild(createCleanPlayer(permalink));
+      const iframe = lightboxPlayer.querySelector("iframe");
+      if (iframe) {
+        iframe.addEventListener("error", function () {
+          showLightboxFallback();
+          if (lightboxInstagram) lightboxInstagram.hidden = false;
+        });
+      }
+    }
 
     const closeButton = lightbox.querySelector(".reel-lightbox-close");
     if (closeButton) closeButton.focus();
@@ -572,7 +433,6 @@
   renderWork();
   renderCases();
   renderTestimonials();
-  watchHero();
   setupLightbox();
   setupReveal();
   setupMobileCta();

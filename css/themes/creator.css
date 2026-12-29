@@ -204,7 +204,8 @@ html[data-theme="creator"] .work-filter.is-active {
 html[data-theme="creator"] .hero-reel {
   border: 3px solid #d6ff3f;
   box-shadow: 8px 8px 0 #d6ff3f;
-  background: #111;
+  background: #000;
+  overflow: hidden;
 }
 
 html[data-theme="creator"] .hero-reel-label {

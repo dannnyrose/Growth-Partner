@@ -184,15 +184,53 @@ a {
   min-height: 0;
 }
 
-.hero-reel .embed-slot:not(.is-waiting) {
-  min-height: 420px;
+.clean-player {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #000;
 }
 
-.hero-reel-label {
-  margin: 0;
-  padding: 14px 16px 0;
-  color: var(--muted);
-  font-size: 0.92rem;
+.clean-player-iframe {
+  position: absolute;
+  left: 0;
+  top: -54px;
+  width: 100%;
+  height: calc(100% + 280px);
+  border: 0;
+  background: #000;
+}
+
+.clean-player-native {
+  aspect-ratio: 9 / 16;
+}
+
+.clean-player-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.hero-reel-fallback {
+  display: block;
+  padding: 12px 16px;
+}
+
+.hero-reel-fallback[hidden],
+.reel-lightbox-instagram[hidden],
+#reel-lightbox-instagram[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }
 
 .cta-note,
@@ -476,8 +514,15 @@ h2 {
 }
 
 .work-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.work-grid .work-thumb {
+  width: calc((100% - 10px) / 2);
 }
 
 .service-grid {
@@ -594,16 +639,17 @@ h2 {
   z-index: 1;
   width: min(420px, 100%);
   max-height: calc(100vh - 32px);
-  overflow: auto;
-  background: var(--bg-card);
+  overflow: hidden;
+  background: #000;
   border: 1px solid var(--line);
-  padding: 18px 16px 16px;
+  padding: 0;
 }
 
 .reel-lightbox-close {
   position: absolute;
   top: 10px;
   right: 10px;
+  z-index: 2;
   min-height: 36px;
   padding: 0 10px;
   border: 1px solid var(--line);
@@ -628,16 +674,12 @@ h2 {
 }
 
 .reel-lightbox-player {
-  background: #0d0d10;
-  min-height: 420px;
+  background: #000;
 }
 
-.reel-lightbox-iframe {
-  display: block;
-  width: 100%;
-  min-height: 520px;
-  border: 0;
-  background: #000;
+.reel-lightbox-fallback,
+.reel-lightbox .btn {
+  margin: 12px 16px 16px;
 }
 
 .reel-lightbox-fallback {
@@ -918,8 +960,11 @@ html:not([data-theme="creator"]) .theme-marquee {
   }
 
   .work-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
+  }
+
+  .work-grid .work-thumb {
+    width: calc((100% - 42px) / 4);
   }
 
   .about-grid {
@@ -955,12 +1000,6 @@ html:not([data-theme="creator"]) .theme-marquee {
 
   .hero-name {
     font-size: clamp(4.6rem, 7vw, 6.8rem);
-  }
-}
-
-@media (min-width: 1100px) {
-  .work-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 

@@ -141,7 +141,7 @@ html[data-theme="editorial"] .cases {
 }
 
 html[data-theme="editorial"] .work-grid {
-  gap: 28px 22px;
+  gap: 22px;
 }
 
 html[data-theme="editorial"] .work-card,
@@ -202,13 +202,7 @@ html[data-theme="editorial"] .embed-slot {
   }
 
   html[data-theme="editorial"] .work-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1100px) {
-  html[data-theme="editorial"] .work-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 28px 22px;
   }
 }
 

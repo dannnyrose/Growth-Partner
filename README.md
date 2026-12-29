@@ -6,10 +6,11 @@ Mobile-first portfolio landing page for cold outreach. Prospects open it from em
 
 Edit only [`data/content.js`](data/content.js).
 
-- Reorder `featuredGroups` or the items inside a group to change the layout.
-- Keep the first group as the main featured set. Add later work to an existing group or create a new labeled group.
-- Add a reel with a canonical `https://www.instagram.com/reel/.../` or `/p/.../` URL.
-- Leave `views` as `null` to hide the badge. Set a real count when you have one.
+- Reorder the `videos` list to change the grid. Add a reel by copying an object; the layout is built to grow to about 20 videos.
+- Add an Instagram reel with a canonical `https://www.instagram.com/reel/.../` or `/p/.../` URL. Add a local `poster` when you have a thumbnail.
+- Set `ageRestricted: true` when Instagram will not embed the reel. Those tiles open Instagram.
+- Add a self-hosted video with `src`, `poster`, and `label`. Product Showcase is the current example.
+- Leave `views` as `null`. The grid does not show view counts.
 - Change `heroReel.permalink` to choose the reel that leads the page. The current reel is a placeholder and every visual theme uses this same field.
 - Leave `testimonials` empty until real quotes arrive. The section stays hidden while the array is empty. Do not invent testimonials.
 
