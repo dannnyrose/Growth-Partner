@@ -53,7 +53,7 @@
     kicker.textContent = "Instagram reel";
 
     const title = document.createElement("h3");
-    title.textContent = "Featured work " + String(index + 1).padStart(2, "0");
+    title.textContent = "Reel " + String(index + 1).padStart(2, "0");
 
     const copy = document.createElement("p");
     copy.textContent = "Watch this reel on Instagram.";
