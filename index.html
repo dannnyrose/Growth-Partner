@@ -6,7 +6,7 @@
     <title>Danny Rose | Growth Partner & Content Creator, Orange County</title>
     <meta
       name="description"
-      content="Danny Rose is an Orange County growth partner and video content creator. Strategy, visuals, and aesthetic that turn attention into revenue. 100M+ views generated."
+      content="Danny Rose is an Orange County growth partner and video content creator. Watch the work, then get one free sample video about your biggest struggle. 100M+ views generated."
     />
     <meta name="author" content="Danny Rose" />
     <meta name="theme-color" content="#09090b" />
@@ -50,39 +50,92 @@
           <span class="brand-mark">DR</span>
           <span class="brand-name">Danny Rose</span>
         </a>
-        <nav class="nav" aria-label="Primary">
-          <a href="#work">Work</a>
-          <a href="#services">Services</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a class="btn btn-small" href="mailto:danny@waxxbrandz.com?subject=Free%20content%20strategy%20call">Book a call</a>
+        <a class="btn btn-small js-offer" href="mailto:danny@waxxbrandz.com?subject=Free%20sample%20video">Get a free sample video</a>
       </div>
     </header>
 
     <main id="main">
       <section class="hero" id="top">
         <div class="wrap hero-grid">
-          <p class="eyebrow">Orange County, CA · Video content creator</p>
-          <h1>
-            <span class="hero-name">Danny Rose</span>
-            <span class="hero-role">Growth Partner</span>
-          </h1>
-          <p class="hero-lead">
-            Strategy, visuals, aesthetic, and content that turns attention into revenue.
-          </p>
-          <p class="hero-stat">
-            <strong>100M+</strong>
-            <span>views generated</span>
-          </p>
-          <div class="hero-actions">
-            <a class="btn" href="mailto:danny@waxxbrandz.com?subject=Free%20content%20strategy%20call">Book a free strategy call</a>
-            <a class="btn btn-ghost" href="#work">See the work</a>
+          <div class="hero-copy">
+            <p class="eyebrow">Orange County, CA · Growth partner</p>
+            <h1>
+              <span class="hero-name">Danny Rose</span>
+              <span class="hero-role">Video that turns attention into revenue</span>
+            </h1>
+            <p class="hero-lead">
+              Strategy, visuals, and aesthetic for restaurants, personal brands, entrepreneurs, and coaches.
+              Watch the work, then get one free sample video about your biggest struggle.
+            </p>
+            <div class="hero-actions">
+              <a class="btn js-offer" id="hero-cta" href="mailto:danny@waxxbrandz.com?subject=Free%20sample%20video">Get a free sample video</a>
+            </div>
+            <p class="cta-note js-offer-note">One free video about your biggest struggle.</p>
+          </div>
+          <div class="hero-reel work-card" id="hero-reel" data-embed-state="fallback">
+            <p class="hero-reel-label">Recent client reel. Press play.</p>
+            <div class="embed-slot is-waiting" id="hero-embed"></div>
+            <noscript>
+              <p><a href="https://www.instagram.com/reel/Dhgok6UzNsk/">Watch the featured reel on Instagram</a></p>
+            </noscript>
+            <div class="fallback-card" id="hero-fallback">
+              <p class="fallback-kicker">Featured reel</p>
+              <h2>Watch the work</h2>
+              <p>Open this reel on Instagram.</p>
+              <a class="btn" id="hero-fallback-link" href="https://www.instagram.com/reel/Dhgok6UzNsk/" target="_blank" rel="noopener noreferrer">Watch on Instagram</a>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="stats" aria-label="Results and clients">
         <div class="wrap stats-grid" id="stats-grid"></div>
+      </section>
+
+      <section class="work" id="work">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">The work</p>
+            <h2>Reels that stop the scroll.</h2>
+            <p class="section-lead">
+              Recent video for brands that need to be seen. Tap a reel to watch it.
+            </p>
+          </div>
+          <div class="work-filters" id="work-filters" role="tablist" aria-label="Filter featured work"></div>
+          <div id="work-groups"></div>
+          <noscript>
+            <p>Featured</p>
+            <ul class="noscript-work">
+              <li><a href="https://www.instagram.com/reel/DhWFtHevso-/">Watch reel 1 on Instagram</a></li>
+              <li><a href="https://www.instagram.com/reel/DfD8WXnMSWF/">Watch reel 2 on Instagram</a></li>
+              <li><a href="https://www.instagram.com/reel/DbUAMzqy0OA/">Watch reel 3 on Instagram</a></li>
+              <li><a href="https://www.instagram.com/reel/DecPc33TpbX/">Watch reel 4 on Instagram</a></li>
+              <li><a href="https://www.instagram.com/reel/DhR2fsAN4zm/">Watch reel 5 on Instagram</a></li>
+              <li><a href="https://www.instagram.com/reel/DfTKjJLNxUF/">Watch reel 6 on Instagram</a></li>
+            </ul>
+            <p>Personal Brands &amp; Entrepreneurs</p>
+            <ul class="noscript-work">
+              <li><a href="https://www.instagram.com/reel/Dhgok6UzNsk/">Watch personal brand reel 1 on Instagram</a></li>
+              <li><a href="https://www.instagram.com/reel/DdK-qKQBhYT/">Watch personal brand reel 2 on Instagram</a></li>
+              <li><a href="https://www.instagram.com/reel/DQccAWPAXDS/">Watch personal brand reel 3 on Instagram</a></li>
+              <li><a href="https://www.instagram.com/reel/DdC22cEoka9/">Watch personal brand reel 4 on Instagram</a></li>
+            </ul>
+          </noscript>
+        </div>
+      </section>
+
+      <section class="cases" id="cases">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">How the work pays off</p>
+            <h2>Problem. What I did. What changed.</h2>
+          </div>
+          <div class="case-grid" id="case-grid"></div>
+          <div class="section-cta">
+            <a class="btn js-offer" href="mailto:danny@waxxbrandz.com?subject=Free%20sample%20video">Get a free sample video</a>
+            <p class="cta-note js-offer-note">One free video about your biggest struggle.</p>
+          </div>
+        </div>
       </section>
 
       <section class="about" id="about">
@@ -111,38 +164,6 @@
         </div>
       </section>
 
-      <section class="work" id="work">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="eyebrow">Featured work</p>
-            <h2>Reels that stop the scroll.</h2>
-            <p class="section-lead">
-              A look at recent video work. Tap any card to watch it on Instagram.
-            </p>
-          </div>
-          <div class="work-filters" id="work-filters" role="tablist" aria-label="Filter featured work"></div>
-          <div id="work-groups"></div>
-          <noscript>
-            <p>Featured</p>
-            <ul class="noscript-work">
-              <li><a href="https://www.instagram.com/reel/DhWFtHevso-/">Watch reel 1 on Instagram</a></li>
-              <li><a href="https://www.instagram.com/reel/DfD8WXnMSWF/">Watch reel 2 on Instagram</a></li>
-              <li><a href="https://www.instagram.com/reel/DbUAMzqy0OA/">Watch reel 3 on Instagram</a></li>
-              <li><a href="https://www.instagram.com/reel/DecPc33TpbX/">Watch reel 4 on Instagram</a></li>
-              <li><a href="https://www.instagram.com/reel/DhR2fsAN4zm/">Watch reel 5 on Instagram</a></li>
-              <li><a href="https://www.instagram.com/reel/DfTKjJLNxUF/">Watch reel 6 on Instagram</a></li>
-            </ul>
-            <p>Personal Brands &amp; Entrepreneurs</p>
-            <ul class="noscript-work">
-              <li><a href="https://www.instagram.com/reel/Dhgok6UzNsk/">Watch personal brand reel 1 on Instagram</a></li>
-              <li><a href="https://www.instagram.com/reel/DdK-qKQBhYT/">Watch personal brand reel 2 on Instagram</a></li>
-              <li><a href="https://www.instagram.com/reel/DQccAWPAXDS/">Watch personal brand reel 3 on Instagram</a></li>
-              <li><a href="https://www.instagram.com/reel/DdC22cEoka9/">Watch personal brand reel 4 on Instagram</a></li>
-            </ul>
-          </noscript>
-        </div>
-      </section>
-
       <section class="services" id="services">
         <div class="wrap">
           <div class="section-head">
@@ -154,35 +175,44 @@
               <p class="service-kicker">01</p>
               <h3>Starter Shoot</h3>
               <p>A focused shoot that gives your brand a sharp first set of videos.</p>
-              <a href="#contact">Let’s talk</a>
             </article>
             <article class="service-card">
               <p class="service-kicker">02</p>
               <h3>Monthly Content</h3>
               <p>Ongoing strategy and video so your brand stays visible every week.</p>
-              <a href="#contact">Let’s talk</a>
             </article>
             <article class="service-card">
               <p class="service-kicker">03</p>
               <h3>Premium Brand</h3>
               <p>Full aesthetic, visuals, and a content system built around you as the face.</p>
-              <a href="#contact">Let’s talk</a>
             </article>
           </div>
         </div>
       </section>
 
+      <section class="testimonials" id="testimonials" hidden>
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Clients</p>
+            <h2>What they say after the work.</h2>
+          </div>
+          <div class="testimonial-grid" id="testimonial-grid"></div>
+        </div>
+      </section>
+
       <section class="contact" id="contact">
         <div class="wrap contact-panel">
-          <p class="eyebrow">Contact</p>
-          <h2>Let’s make your brand the one they remember.</h2>
+          <p class="eyebrow">Start here</p>
+          <h2>Get one free video about the struggle costing you customers.</h2>
           <p class="section-lead">
             Orange County entrepreneurs: realtors, med spas, coaches, restaurants, founders.
-            Tell me what you’re building and I’ll map the content.
+            Tell me the problem. I’ll shoot the sample.
           </p>
-          <a class="btn btn-wide" href="mailto:danny@waxxbrandz.com?subject=Free%20content%20strategy%20call">
-            Book a free content strategy call
+          <a class="btn btn-wide js-offer" href="mailto:danny@waxxbrandz.com?subject=Free%20sample%20video">
+            Get a free sample video
           </a>
+          <p class="proof-line">100M+ views · 4+ years · Restaurants, personal brands, entrepreneurs, and coaches</p>
+          <p class="cta-note js-offer-note">One free video about your biggest struggle.</p>
           <div class="contact-methods">
             <a class="contact-method" href="mailto:danny@waxxbrandz.com">
               <span>Email</span>
@@ -208,8 +238,8 @@
       </div>
     </footer>
 
-    <a class="mobile-cta" href="mailto:danny@waxxbrandz.com?subject=Free%20content%20strategy%20call">
-      Book a free strategy call
+    <a class="mobile-cta js-offer" href="mailto:danny@waxxbrandz.com?subject=Free%20sample%20video">
+      Get a free sample video
     </a>
 
     <script src="/data/content.js"></script>

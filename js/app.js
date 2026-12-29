@@ -6,6 +6,22 @@
   const workFilters = document.getElementById("work-filters");
   const workGroups = document.getElementById("work-groups");
   let activeFilter = "all";
+  let embedScriptRequested = false;
+
+  function offer() {
+    return content.offer || {};
+  }
+
+  function applyOffer() {
+    const current = offer();
+    document.querySelectorAll(".js-offer").forEach(function (link) {
+      if (current.cta) link.textContent = current.cta;
+      if (current.mailto) link.setAttribute("href", current.mailto);
+    });
+    document.querySelectorAll(".js-offer-note").forEach(function (note) {
+      if (current.reassurance) note.textContent = current.reassurance;
+    });
+  }
 
   function renderStats() {
     if (!statsGrid || !Array.isArray(content.stats)) return;
@@ -40,6 +56,89 @@
     });
   }
 
+  function renderCases() {
+    const grid = document.getElementById("case-grid");
+    if (!grid || !Array.isArray(content.cases)) return;
+
+    content.cases.forEach(function (item) {
+      const card = document.createElement("article");
+      card.className = "case-card reveal";
+
+      const title = document.createElement("h3");
+      title.textContent = item.title || "";
+      card.appendChild(title);
+
+      const list = document.createElement("dl");
+      [
+        ["Problem", item.problem],
+        ["What I did", item.action],
+        ["Result", item.result],
+      ].forEach(function (pair) {
+        if (!pair[1]) return;
+        const term = document.createElement("dt");
+        term.textContent = pair[0];
+        const detail = document.createElement("dd");
+        detail.textContent = pair[1];
+        list.append(term, detail);
+      });
+
+      card.appendChild(list);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderTestimonials() {
+    const section = document.getElementById("testimonials");
+    const grid = document.getElementById("testimonial-grid");
+    if (!section || !grid) return;
+
+    const items = Array.isArray(content.testimonials)
+      ? content.testimonials.filter(function (item) {
+          return item && item.name && item.quote;
+        })
+      : [];
+
+    grid.innerHTML = "";
+    if (!items.length) {
+      section.hidden = true;
+      return;
+    }
+
+    items.forEach(function (item) {
+      const card = document.createElement("article");
+      card.className = "testimonial-card reveal";
+
+      const quote = document.createElement("blockquote");
+      quote.textContent = item.quote;
+      card.appendChild(quote);
+
+      const meta = document.createElement("div");
+      meta.className = "testimonial-meta";
+
+      if (item.photo) {
+        const photo = document.createElement("img");
+        photo.src = item.photo;
+        photo.alt = "";
+        meta.appendChild(photo);
+      }
+
+      const text = document.createElement("div");
+      const name = document.createElement("strong");
+      name.textContent = item.name;
+      text.appendChild(name);
+      if (item.role) {
+        const role = document.createElement("span");
+        role.textContent = item.role;
+        text.appendChild(role);
+      }
+      meta.appendChild(text);
+      card.appendChild(meta);
+      grid.appendChild(card);
+    });
+
+    section.hidden = false;
+  }
+
   function permalinkFrom(item) {
     return (item && item.permalink ? String(item.permalink) : "").split("?")[0];
   }
@@ -69,7 +168,7 @@
     return fallback;
   }
 
-  function createEmbed(permalink) {
+  function createEmbed(permalink, captioned) {
     const slot = document.createElement("div");
     slot.className = "embed-slot";
 
@@ -77,7 +176,7 @@
     quote.className = "instagram-media";
     quote.setAttribute("data-instgrm-permalink", permalink);
     quote.setAttribute("data-instgrm-version", "14");
-    quote.setAttribute("data-instgrm-captioned", "");
+    if (captioned) quote.setAttribute("data-instgrm-captioned", "");
 
     const link = document.createElement("a");
     link.href = permalink;
@@ -93,7 +192,10 @@
   function showFallback(card) {
     const embed = card.querySelector(".embed-slot");
     const fallback = card.querySelector(".fallback-card");
-    if (embed) embed.hidden = true;
+    if (embed) {
+      embed.hidden = false;
+      embed.classList.add("is-waiting");
+    }
     if (fallback) fallback.hidden = false;
     card.dataset.embedState = "fallback";
   }
@@ -101,7 +203,10 @@
   function showEmbed(card) {
     const embed = card.querySelector(".embed-slot");
     const fallback = card.querySelector(".fallback-card");
-    if (embed) embed.hidden = false;
+    if (embed) {
+      embed.hidden = false;
+      embed.classList.remove("is-waiting");
+    }
     if (fallback) fallback.hidden = true;
     card.dataset.embedState = "embed";
   }
@@ -109,7 +214,7 @@
   function cardInViewport(card) {
     if (!cardIsVisible(card)) return false;
     const rect = card.getBoundingClientRect();
-    return rect.bottom > 80 && rect.top < window.innerHeight - 40;
+    return rect.bottom > 80 && rect.top < window.innerHeight + 240;
   }
 
   function withEmbedVisible(card, fn) {
@@ -136,6 +241,8 @@
     const card = document.createElement("article");
     card.className = "work-card reveal";
     card.dataset.embedState = "pending";
+    card.dataset.permalink = permalink;
+    card.dataset.index = String(index);
 
     if (item.views) {
       const badge = document.createElement("span");
@@ -144,10 +251,13 @@
       card.appendChild(badge);
     }
 
+    const slot = document.createElement("div");
+    slot.className = "embed-slot is-waiting";
+    card.appendChild(slot);
+
     const fallback = createFallback(permalink, index);
-    fallback.hidden = true;
-    card.appendChild(createEmbed(permalink));
     card.appendChild(fallback);
+    card.dataset.embedState = "fallback";
 
     const openLink = document.createElement("a");
     openLink.className = "work-link";
@@ -158,6 +268,41 @@
     card.appendChild(openLink);
 
     return card;
+  }
+
+  function hydrateCard(card) {
+    if (!card || card.dataset.hydrated === "true") return;
+    const permalink = card.dataset.permalink;
+    if (!permalink) return;
+
+    const slot = card.querySelector(".embed-slot");
+    if (!slot) return;
+
+    const captioned = card.id !== "hero-reel";
+    const embed = createEmbed(permalink, captioned);
+    if (card.dataset.embedState !== "embed") embed.classList.add("is-waiting");
+    slot.replaceWith(embed);
+    card.dataset.hydrated = "true";
+  }
+
+  function renderHeroReel() {
+    const card = document.getElementById("hero-reel");
+    const reel = content.heroReel;
+    if (!card) return;
+    if (!reel || !reel.permalink) {
+      card.hidden = true;
+      return;
+    }
+
+    const permalink = permalinkFrom(reel);
+    card.dataset.permalink = permalink;
+    card.classList.add("work-card");
+
+    const fallbackLink = document.getElementById("hero-fallback-link");
+    if (fallbackLink) fallbackLink.href = permalink;
+
+    const label = card.querySelector(".hero-reel-label");
+    if (label && reel.label) label.textContent = reel.label;
   }
 
   function groupsFromContent() {
@@ -265,13 +410,6 @@
     }
   }
 
-  function embedLooksBlocked(card) {
-    return withEmbedVisible(card, function (slot) {
-      const iframe = slot && slot.querySelector("iframe");
-      return Boolean(iframe && iframe.offsetHeight > 0 && iframe.offsetHeight <= 80);
-    });
-  }
-
   function settleCard(card) {
     if (embedLooksReady(card)) {
       showEmbed(card);
@@ -281,11 +419,14 @@
   }
 
   function watchCard(card) {
-    if (!card) return;
+    if (!card || !cardIsVisible(card)) return;
+    hydrateCard(card);
+    requestEmbedScript();
     if (embedLooksReady(card)) {
       showEmbed(card);
       return;
     }
+    if (card.dataset.embedState !== "embed") showFallback(card);
     if (card.dataset.watching === "true") return;
     card.dataset.watching = "true";
 
@@ -308,25 +449,38 @@
   function watchVisibleCards() {
     const cards = Array.prototype.slice.call(document.querySelectorAll(".work-card"));
     cards.forEach(function (card) {
-      if (cardInViewport(card) || cardIsVisible(card)) watchCard(card);
+      if (cardInViewport(card) || card.id === "hero-reel") watchCard(card);
     });
   }
 
-  function loadInstagramEmbeds() {
-    const cards = Array.prototype.slice.call(document.querySelectorAll(".work-card"));
-    if (!cards.length) return;
+  function requestEmbedScript() {
+    if (embedScriptRequested) {
+      processVisibleEmbeds();
+      return;
+    }
+    embedScriptRequested = true;
 
     const script = document.createElement("script");
     script.src = "https://www.instagram.com/embed.js";
     script.async = true;
     script.onload = function () {
       processVisibleEmbeds();
-      cards.forEach(watchCard);
+      watchVisibleCards();
     };
     script.onerror = function () {
-      cards.forEach(showFallback);
+      document.querySelectorAll(".work-card").forEach(function (card) {
+        if (card.dataset.hydrated === "true") showFallback(card);
+      });
     };
     document.body.appendChild(script);
+  }
+
+  function loadInstagramEmbeds() {
+    const cards = Array.prototype.slice.call(document.querySelectorAll(".work-card"));
+    if (!cards.length) return;
+
+    const hero = document.getElementById("hero-reel");
+    if (hero) watchCard(hero);
 
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
@@ -335,7 +489,7 @@
             if (entry.isIntersecting) watchCard(entry.target);
           });
         },
-        { rootMargin: "200px 0px", threshold: 0.05 }
+        { rootMargin: "280px 0px", threshold: 0.01 }
       );
       cards.forEach(function (card) {
         observer.observe(card);
@@ -352,7 +506,9 @@
   }
 
   function setupReveal() {
-    const nodes = document.querySelectorAll(".reveal, .about, .work, .services, .contact");
+    const nodes = document.querySelectorAll(
+      ".reveal, .about, .work, .cases, .services, .testimonials, .contact"
+    );
     if (!("IntersectionObserver" in window)) {
       nodes.forEach(function (node) {
         node.classList.add("is-visible");
@@ -380,12 +536,18 @@
 
   function setupMobileCta() {
     const cta = document.querySelector(".mobile-cta");
-    const hero = document.querySelector(".hero");
-    if (!cta || !hero) return;
+    const heroCta = document.getElementById("hero-cta");
+    if (!cta || !heroCta) return;
 
+    const contact = document.getElementById("contact");
     const sync = function () {
-      const pastHero = window.scrollY > hero.offsetHeight - 80;
-      cta.classList.toggle("is-visible", pastHero);
+      const rect = heroCta.getBoundingClientRect();
+      const heroCtaGone = rect.bottom < 8;
+      const contactRect = contact ? contact.getBoundingClientRect() : null;
+      const contactOnScreen = Boolean(
+        contactRect && contactRect.top < window.innerHeight - 96 && contactRect.bottom > 80
+      );
+      cta.classList.toggle("is-visible", heroCtaGone && !contactOnScreen);
     };
 
     sync();
@@ -393,8 +555,12 @@
     window.addEventListener("resize", sync);
   }
 
+  applyOffer();
   renderStats();
+  renderHeroReel();
   renderWork();
+  renderCases();
+  renderTestimonials();
   loadInstagramEmbeds();
   setupReveal();
   setupMobileCta();

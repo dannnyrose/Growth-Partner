@@ -35,8 +35,8 @@ body {
   font-family: var(--font-body);
   font-size: 1.05rem;
   line-height: 1.6;
-  padding-bottom: 128px;
-  scroll-padding-bottom: 96px;
+  padding-bottom: 168px;
+  scroll-padding-bottom: 120px;
 }
 
 img,
@@ -146,8 +146,9 @@ a {
 
 .btn-small {
   min-height: 40px;
-  padding: 0 14px;
-  font-size: 0.92rem;
+  padding: 0 12px;
+  font-size: 0.82rem;
+  white-space: nowrap;
 }
 
 .btn-ghost {
@@ -170,7 +171,115 @@ a {
 }
 
 .hero {
-  padding: 48px 0 36px;
+  padding: 28px 0 24px;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 22px;
+}
+
+.hero-reel {
+  min-height: 0;
+}
+
+.hero-reel .embed-slot:not(.is-waiting) {
+  min-height: 420px;
+}
+
+.hero-reel-label {
+  margin: 0;
+  padding: 14px 16px 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.cta-note,
+.proof-line {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.proof-line {
+  color: var(--text);
+}
+
+.section-cta {
+  margin-top: 28px;
+}
+
+.cases,
+.testimonials {
+  padding: 56px 0;
+}
+
+.case-grid,
+.testimonial-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.case-card,
+.testimonial-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.case-card h3 {
+  margin: 0 0 16px;
+  font-size: 2rem;
+}
+
+.case-card dl {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.case-card dt {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.case-card dd {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.testimonial-card blockquote {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.testimonial-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.testimonial-meta img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-meta strong,
+.testimonial-meta span {
+  display: block;
+}
+
+.testimonial-meta span {
+  color: var(--muted);
+  font-size: 0.92rem;
 }
 
 .hero-name,
@@ -190,11 +299,11 @@ h3 {
 }
 
 .hero-name {
-  font-size: clamp(4.4rem, 18vw, 8.4rem);
+  font-size: clamp(3.4rem, 16vw, 6.4rem);
 }
 
 .hero-role {
-  font-size: clamp(2.4rem, 9vw, 4.4rem);
+  font-size: clamp(2rem, 8vw, 3.4rem);
   color: var(--accent);
 }
 
@@ -285,7 +394,9 @@ h3 {
 .about,
 .work,
 .services,
-.contact {
+.contact,
+.cases,
+.testimonials {
   padding: 56px 0;
 }
 
@@ -379,7 +490,14 @@ h2 {
 .work-card {
   position: relative;
   min-height: 280px;
-  scroll-margin-bottom: 108px;
+  scroll-margin-bottom: 128px;
+}
+
+.stat-card,
+.case-card,
+.contact-method,
+.contact-panel {
+  scroll-margin-bottom: 128px;
 }
 
 .view-badge {
@@ -397,6 +515,16 @@ h2 {
 
 .embed-slot {
   background: #0d0d10;
+}
+
+.embed-slot.is-waiting {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .embed-slot .instagram-media {
@@ -607,10 +735,6 @@ h2 {
     padding-bottom: 0;
   }
 
-  .nav {
-    display: flex;
-  }
-
   .btn-wide {
     width: auto;
   }
@@ -639,13 +763,40 @@ h2 {
   }
 
   .hero {
-    padding: 84px 0 48px;
+    padding: 56px 0 36px;
+  }
+
+  .case-grid,
+  .testimonial-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1.05fr 0.9fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .hero-name {
+    font-size: clamp(4.6rem, 7vw, 6.8rem);
   }
 }
 
 @media (min-width: 1040px) {
   .work-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
   }
 }
 

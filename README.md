@@ -1,6 +1,6 @@
 # Danny Rose — Growth Partner
 
-Mobile-first portfolio landing page for cold outreach. Prospects open it from email, watch the work, and book a call.
+Mobile-first portfolio landing page for cold outreach. Prospects open it from email, watch the work, and request one free sample video.
 
 ## Update featured work, views, and stats
 
@@ -10,6 +10,8 @@ Edit only [`data/content.js`](data/content.js).
 - Keep the first group as the main featured set. Add later work to an existing group or create a new labeled group.
 - Add a reel with a canonical `https://www.instagram.com/reel/.../` or `/p/.../` URL.
 - Leave `views` as `null` to hide the badge. Set a real count when you have one.
+- Change `heroReel.permalink` to choose the reel that leads the page.
+- Leave `testimonials` empty until real quotes arrive. The section stays hidden while the array is empty. Do not invent testimonials.
 
 ## Local preview
 

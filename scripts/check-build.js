@@ -28,4 +28,14 @@ if (!content.includes("featuredGroups")) {
   process.exit(1);
 }
 
+if (!content.includes("testimonials")) {
+  console.error("data/content.js must define testimonials");
+  process.exit(1);
+}
+
+if (!content.includes("heroReel")) {
+  console.error("data/content.js must define heroReel");
+  process.exit(1);
+}
+
 console.log("Static site check passed.");

@@ -1,7 +1,8 @@
 /**
  * Danny Rose portfolio content
  * ----------------------------
- * Edit ONLY this file to update featured work, view counts, and stats.
+ * Edit ONLY this file to update featured work, view counts, stats,
+ * case cards, the hero reel, and testimonials.
  *
  * Featured videos
  * - `featuredGroups` controls the work section. Reorder groups or items to
@@ -14,10 +15,44 @@
  * - `views`: leave null to hide the badge. Set a string like "1.2M" when you
  *   have a real count. Never invent a number.
  *
+ * Hero reel
+ * - `heroReel.permalink` is the large playable reel near the top.
+ * - Use a reel that Instagram allows to embed. Change this when a stronger
+ *   piece should lead the page.
+ *
  * Stats
  * - Change labels or values here. Do not add figures that are not confirmed.
+ *
+ * Case cards
+ * - Keep problem / action / result tied to confirmed facts only.
+ *
+ * Testimonials
+ * - Leave `testimonials` empty until Danny sends real quotes.
+ * - The page hides the section while the array is empty.
+ * - Do not invent names, quotes, or photos.
+ *
+ * Example entry shape (commented on purpose — not rendered):
+ * {
+ *   name: "Client name",
+ *   role: "What they do",
+ *   quote: "Their words, unedited.",
+ *   photo: "photos/client.jpg" // optional path, or omit
+ * }
  */
 window.SITE_CONTENT = {
+  offer: {
+    cta: "Get a free sample video",
+    reassurance:
+      "One free video about your biggest struggle.",
+    mailto:
+      "mailto:danny@waxxbrandz.com?subject=Free%20sample%20video&body=Hi%20Danny%2C%20I%27d%20like%20the%20free%20sample%20video.%20My%20biggest%20struggle%20right%20now%20is%3A%20",
+  },
+
+  heroReel: {
+    permalink: "https://www.instagram.com/reel/Dhgok6UzNsk/",
+    label: "Recent client reel. Press play.",
+  },
+
   stats: [
     {
       value: "100M+",
@@ -28,7 +63,6 @@ window.SITE_CONTENT = {
       label: "Years creating",
     },
     {
-      // Categories only — no invented totals.
       value: null,
       label: "Clients",
       categories: [
@@ -40,6 +74,38 @@ window.SITE_CONTENT = {
       ],
     },
   ],
+
+  cases: [
+    {
+      title: "Personal brands and entrepreneurs",
+      problem:
+        "The owner needs to become the face of the brand, not just post another clip.",
+      action:
+        "Danny builds the strategy, the visuals, and the aesthetic, then shoots the video.",
+      result:
+        "The work is built to turn attention into leads. Watch the personal-brand reels below.",
+    },
+    {
+      title: "WAXX Brandz",
+      problem:
+        "A fast-moving brand needs a clear picture and organic reach.",
+      action:
+        "Danny currently works with WAXX Brandz on the strategy, visuals, aesthetic, and video.",
+      result:
+        "He describes WAXX Brandz as one of the hottest cannabis brands in the industry, and one of his best clients.",
+    },
+    {
+      title: "Local businesses",
+      problem:
+        "Restaurants, coaches, and founders need content that brings people in.",
+      action:
+        "For four years he has created video for restaurants, personal brands, entrepreneurs, and life coaches.",
+      result:
+        "He has helped generate over 100 million views, plus organic reach and organic stardom.",
+    },
+  ],
+
+  testimonials: [],
 
   featuredGroups: [
     {
