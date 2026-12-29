@@ -8,7 +8,7 @@ Edit only [`data/content.js`](data/content.js).
 
 - Reorder the `videos` list to change the grid. Add a reel by copying an object; the layout is built to grow to about 20 videos.
 - Add an Instagram reel with a canonical `https://www.instagram.com/reel/.../` or `/p/.../` URL. Add a local `poster` when you have a thumbnail.
-- Set `ageRestricted: true` when Instagram will not embed the reel. Those tiles open Instagram.
+- If Instagram will not embed a reel, replace it with a self-hosted video. If no hosted file is available, remove the item so the grid does not keep a blank tile.
 - Add a self-hosted video with `src`, `poster`, and `label`. Product Showcase is the current example.
 - Leave `views` as `null`. The grid does not show view counts.
 - Change `heroReel.permalink` to choose the reel that leads the page. The current reel is a placeholder and every visual theme uses this same field.
