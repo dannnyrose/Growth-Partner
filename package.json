@@ -1,0 +1,10 @@
+{
+  "name": "growth-partner",
+  "private": true,
+  "description": "Danny Rose portfolio landing page for Orange County outreach.",
+  "scripts": {
+    "dev": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "build": "node scripts/check-build.js",
+    "preview": "python3 -m http.server 4173 --bind 127.0.0.1"
+  }
+}
