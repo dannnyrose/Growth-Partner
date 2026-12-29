@@ -4,7 +4,13 @@ const path = require("path");
 const required = [
   "index.html",
   "css/styles.css",
+  "css/themes/cinematic.css",
+  "css/themes/editorial.css",
+  "css/themes/creator.css",
+  "css/themes/minimal.css",
   "js/app.js",
+  "js/theme.js",
+  "variants/index.html",
   "data/content.js",
   "favicon.svg",
   "og.jpg",

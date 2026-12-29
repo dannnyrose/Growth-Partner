@@ -1,0 +1,178 @@
+html[data-theme="cinematic"] {
+  --bg: #050505;
+  --bg-elev: #0c0c0c;
+  --bg-card: #101010;
+  --line: rgba(243, 234, 220, 0.14);
+  --text: #f3eadc;
+  --muted: #b7ad9f;
+  --accent: #ff5c28;
+  --accent-soft: rgba(255, 92, 40, 0.14);
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  --radius: 0;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", "Segoe UI", sans-serif;
+}
+
+html[data-theme="cinematic"] body {
+  background: #050505;
+  font-family: var(--font-body);
+  letter-spacing: 0.01em;
+}
+
+html[data-theme="cinematic"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+html[data-theme="cinematic"] body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18px;
+  z-index: 55;
+  pointer-events: none;
+  background: #000;
+}
+
+html[data-theme="cinematic"] .site-header {
+  top: 18px;
+  background: rgba(5, 5, 5, 0.92);
+  border-bottom-color: rgba(255, 92, 40, 0.28);
+}
+
+html[data-theme="cinematic"] .site-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -18px;
+  height: 18px;
+  background: #000;
+}
+
+html[data-theme="cinematic"] .brand-mark,
+html[data-theme="cinematic"] .btn,
+html[data-theme="cinematic"] .work-card,
+html[data-theme="cinematic"] .service-card,
+html[data-theme="cinematic"] .stat-card,
+html[data-theme="cinematic"] .case-card,
+html[data-theme="cinematic"] .contact-panel,
+html[data-theme="cinematic"] .contact-method,
+html[data-theme="cinematic"] .work-filter,
+html[data-theme="cinematic"] .mobile-cta,
+html[data-theme="cinematic"] .category-list li {
+  border-radius: 0;
+}
+
+html[data-theme="cinematic"] .hero-name,
+html[data-theme="cinematic"] .hero-role,
+html[data-theme="cinematic"] h2,
+html[data-theme="cinematic"] h3,
+html[data-theme="cinematic"] .stat-card strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 0.86;
+}
+
+html[data-theme="cinematic"] .hero-name {
+  font-size: clamp(3.8rem, 14vw, 6.6rem);
+}
+
+html[data-theme="cinematic"] .hero-role {
+  font-size: clamp(2.1rem, 8vw, 3.6rem);
+}
+
+html[data-theme="cinematic"] .btn {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.92rem;
+}
+
+html[data-theme="cinematic"] .btn:hover,
+html[data-theme="cinematic"] .btn:focus-visible {
+  box-shadow: 0 0 0 1px #ff5c28;
+}
+
+html[data-theme="cinematic"] .hero-reel,
+html[data-theme="cinematic"] .work-card {
+  border: 1px solid rgba(243, 234, 220, 0.18);
+  background: #000;
+  padding: 14px 0;
+}
+
+html[data-theme="cinematic"] .hero-reel-label {
+  padding-top: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+html[data-theme="cinematic"] .fallback-card {
+  background: #0a0a0a;
+}
+
+html[data-theme="cinematic"] .stats {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-top: 12px;
+}
+
+html[data-theme="cinematic"] .stat-card {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+}
+
+html[data-theme="cinematic"] .eyebrow {
+  letter-spacing: 0.28em;
+}
+
+html[data-theme="cinematic"] .mobile-cta {
+  bottom: calc(28px + env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme="cinematic"] body::before {
+    animation: cinematic-grain 1.2s steps(2) infinite;
+  }
+
+  html[data-theme="cinematic"] .hero-reel {
+    animation: cinematic-rise 0.9s ease both;
+  }
+}
+
+@keyframes cinematic-grain {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-1.5%, 1%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes cinematic-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 960px) {
+  html[data-theme="cinematic"] .hero-grid {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="cinematic"] body::before,
+  html[data-theme="cinematic"] .hero-reel {
+    animation: none;
+  }
+}

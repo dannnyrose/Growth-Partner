@@ -17,8 +17,10 @@
  *
  * Hero reel
  * - `heroReel.permalink` is the large playable reel near the top.
- * - Use a reel that Instagram allows to embed. Change this when a stronger
- *   piece should lead the page.
+ * - The current reel is a placeholder. Swap the permalink when Danny sends
+ *   the video that should lead the page.
+ * - Use a reel that Instagram allows to embed. Every visual theme reads this
+ *   same field.
  *
  * Stats
  * - Change labels or values here. Do not add figures that are not confirmed.

@@ -1,0 +1,204 @@
+html[data-theme="creator"] {
+  --bg: #0b0b0b;
+  --bg-elev: #141414;
+  --bg-card: #161616;
+  --line: #f4f4f0;
+  --text: #f7f7f2;
+  --muted: #c8c8be;
+  --accent: #d6ff3f;
+  --accent-soft: #d6ff3f;
+  --shadow: 8px 8px 0 #d6ff3f;
+  --radius: 0;
+  --font-display: "Anton", Impact, sans-serif;
+  --font-body: "Space Grotesk", "Segoe UI", sans-serif;
+}
+
+html[data-theme="creator"] body {
+  background:
+    linear-gradient(180deg, rgba(214, 255, 63, 0.08), transparent 28%),
+    #0b0b0b;
+  font-family: var(--font-body);
+}
+
+html[data-theme="creator"] .site-header {
+  background: #0b0b0b;
+  border-bottom: 3px solid #d6ff3f;
+  backdrop-filter: none;
+}
+
+html[data-theme="creator"] .brand-mark {
+  border-radius: 0;
+  border: 3px solid #d6ff3f;
+  background: #d6ff3f;
+  color: #0b0b0b;
+  transform: rotate(-6deg);
+}
+
+html[data-theme="creator"] .hero-name,
+html[data-theme="creator"] .hero-role,
+html[data-theme="creator"] h2,
+html[data-theme="creator"] h3,
+html[data-theme="creator"] .stat-card strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+html[data-theme="creator"] .hero-name {
+  font-size: clamp(4.4rem, 20vw, 8.2rem);
+}
+
+html[data-theme="creator"] .hero-role {
+  font-size: clamp(2.2rem, 9vw, 4rem);
+  color: #d6ff3f;
+}
+
+html[data-theme="creator"] .btn,
+html[data-theme="creator"] .mobile-cta {
+  border-radius: 0;
+  border: 3px solid #0b0b0b;
+  background: #d6ff3f;
+  color: #0b0b0b;
+  box-shadow: 6px 6px 0 #f7f7f2;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+html[data-theme="creator"] .btn:hover,
+html[data-theme="creator"] .btn:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #f7f7f2;
+}
+
+html[data-theme="creator"] .work-card,
+html[data-theme="creator"] .service-card,
+html[data-theme="creator"] .stat-card,
+html[data-theme="creator"] .case-card,
+html[data-theme="creator"] .contact-panel,
+html[data-theme="creator"] .contact-method,
+html[data-theme="creator"] .work-filter {
+  border-radius: 0;
+  border: 3px solid #f7f7f2;
+}
+
+html[data-theme="creator"] .stat-card:nth-child(1) {
+  transform: rotate(-1.2deg);
+}
+
+html[data-theme="creator"] .stat-card:nth-child(2) {
+  background: #d6ff3f;
+  color: #0b0b0b;
+  transform: rotate(1deg);
+}
+
+html[data-theme="creator"] .stat-card:nth-child(2) .stat-label,
+html[data-theme="creator"] .stat-card:nth-child(2) span {
+  color: #0b0b0b;
+}
+
+html[data-theme="creator"] .category-list li {
+  border-radius: 0;
+  background: #d6ff3f;
+  color: #0b0b0b;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+html[data-theme="creator"] .work-filter.is-active {
+  background: #d6ff3f;
+  color: #0b0b0b;
+  border-color: #d6ff3f;
+}
+
+html[data-theme="creator"] .hero-reel {
+  border: 3px solid #d6ff3f;
+  box-shadow: 10px 10px 0 #d6ff3f;
+}
+
+html[data-theme="creator"] .eyebrow {
+  display: inline-block;
+  background: #d6ff3f;
+  color: #0b0b0b;
+  padding: 4px 8px;
+  letter-spacing: 0.08em;
+  transform: rotate(-2deg);
+}
+
+html[data-theme="creator"] .fallback-card {
+  background: #111;
+}
+
+html[data-theme="creator"] .theme-marquee {
+  overflow: hidden;
+  border-top: 3px solid #d6ff3f;
+  border-bottom: 3px solid #d6ff3f;
+  background: #d6ff3f;
+  color: #0b0b0b;
+  margin: 8px 0 0;
+}
+
+html[data-theme="creator"] .theme-marquee-track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  padding: 10px 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html[data-theme="creator"] .theme-marquee-track span::after {
+  content: " ✦ ";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme="creator"] .hero-name {
+    animation: creator-slam 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  html[data-theme="creator"] .hero-role {
+    animation: creator-slam 0.7s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  html[data-theme="creator"] .theme-marquee-track {
+    animation: creator-marquee 18s linear infinite;
+  }
+
+  html[data-theme="creator"] .brand-mark {
+    animation: creator-sticker 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes creator-slam {
+  from { opacity: 0; transform: translateY(24px) skewX(-8deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes creator-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes creator-sticker {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@media (min-width: 960px) {
+  html[data-theme="creator"] .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="creator"] .hero-name,
+  html[data-theme="creator"] .hero-role,
+  html[data-theme="creator"] .theme-marquee-track,
+  html[data-theme="creator"] .brand-mark {
+    animation: none;
+  }
+}

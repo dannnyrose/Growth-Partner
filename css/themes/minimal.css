@@ -1,0 +1,157 @@
+html[data-theme="minimal"] {
+  --bg: #f5f6f7;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --line: rgba(28, 36, 48, 0.08);
+  --text: #1c2430;
+  --muted: #5c6773;
+  --accent: #1f4e79;
+  --accent-soft: rgba(31, 78, 121, 0.08);
+  --shadow: 0 16px 40px rgba(28, 36, 48, 0.08);
+  --radius: 18px;
+  --font-display: "Manrope", "Segoe UI", sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+}
+
+html[data-theme="minimal"] body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+}
+
+html[data-theme="minimal"] .site-header {
+  background: rgba(245, 246, 247, 0.9);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+html[data-theme="minimal"] .brand-mark {
+  border-radius: 12px;
+  background: #1f4e79;
+  border-color: #1f4e79;
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+html[data-theme="minimal"] .hero-name,
+html[data-theme="minimal"] .hero-role,
+html[data-theme="minimal"] h2,
+html[data-theme="minimal"] h3,
+html[data-theme="minimal"] .stat-card strong {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-transform: none;
+}
+
+html[data-theme="minimal"] .hero-name {
+  font-size: clamp(2.6rem, 8vw, 4.4rem);
+}
+
+html[data-theme="minimal"] .hero-role {
+  font-size: clamp(1.35rem, 4vw, 1.9rem);
+  color: #1f4e79;
+  font-weight: 600;
+}
+
+html[data-theme="minimal"] h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+html[data-theme="minimal"] h3,
+html[data-theme="minimal"] .case-card h3,
+html[data-theme="minimal"] .service-card h3,
+html[data-theme="minimal"] .fallback-card h3,
+html[data-theme="minimal"] .work-group-title {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+html[data-theme="minimal"] .stat-card strong {
+  font-size: 2.2rem;
+}
+
+html[data-theme="minimal"] .eyebrow {
+  color: #1f4e79;
+  letter-spacing: 0.12em;
+}
+
+html[data-theme="minimal"] .btn,
+html[data-theme="minimal"] .mobile-cta {
+  border-radius: 999px;
+  background: #1f4e79;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(31, 78, 121, 0.18);
+}
+
+html[data-theme="minimal"] .btn:hover,
+html[data-theme="minimal"] .btn:focus-visible {
+  box-shadow: 0 12px 28px rgba(31, 78, 121, 0.24);
+}
+
+html[data-theme="minimal"] .work-filter.is-active {
+  background: #1f4e79;
+  border-color: #1f4e79;
+  color: #fff;
+}
+
+html[data-theme="minimal"] .work-card,
+html[data-theme="minimal"] .service-card,
+html[data-theme="minimal"] .stat-card,
+html[data-theme="minimal"] .case-card,
+html[data-theme="minimal"] .contact-panel,
+html[data-theme="minimal"] .contact-method {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+html[data-theme="minimal"] .contact-panel {
+  box-shadow: var(--shadow);
+}
+
+html[data-theme="minimal"] .category-list li {
+  background: var(--accent-soft);
+  color: #1c2430;
+}
+
+html[data-theme="minimal"] .fallback-card {
+  background: #eef2f5;
+}
+
+html[data-theme="minimal"] .fallback-card h2,
+html[data-theme="minimal"] .fallback-card h3 {
+  color: var(--text);
+}
+
+html[data-theme="minimal"] .fallback-kicker,
+html[data-theme="minimal"] .service-kicker,
+html[data-theme="minimal"] .case-card dt {
+  color: #1f4e79;
+}
+
+html[data-theme="minimal"] .embed-slot {
+  background: #eef2f5;
+}
+
+html[data-theme="minimal"] .hero-reel {
+  box-shadow: var(--shadow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme="minimal"] .reveal {
+    transition-duration: 0.35s;
+  }
+}
+
+@media (min-width: 960px) {
+  html[data-theme="minimal"] .hero-grid {
+    grid-template-columns: 1fr 0.92fr;
+    gap: 40px;
+    align-items: center;
+  }
+}
