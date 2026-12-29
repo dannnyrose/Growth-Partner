@@ -379,6 +379,7 @@ h2 {
 .work-card {
   position: relative;
   min-height: 280px;
+  scroll-margin-bottom: 108px;
 }
 
 .view-badge {
