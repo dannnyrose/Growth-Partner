@@ -19,8 +19,8 @@
  * - `heroReel.permalink` is the large playable reel near the top.
  * - The current reel is a placeholder. Swap the permalink when Danny sends
  *   the video that should lead the page.
- * - Use a reel that Instagram allows to embed. Every visual theme reads this
- *   same field.
+ * - Use a reel that Instagram allows to embed. The default Bold Creator page
+ *   and the reference themes all read this same field.
  *
  * Stats
  * - Change labels or values here. Do not add figures that are not confirmed.

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="creator">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -9,7 +9,7 @@
       content="Danny Rose is an Orange County growth partner and video content creator. Watch the work, then get one free sample video about your biggest struggle. 100M+ views generated."
     />
     <meta name="author" content="Danny Rose" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#0b0b0b" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -36,10 +36,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap"
+      id="theme-fonts"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/css/styles.css" />
+    <link id="theme-css" rel="stylesheet" href="/css/themes/creator.css" />
     <script>
       (function () {
         var aliases = {
@@ -69,9 +71,13 @@
           minimal: "#f5f6f7",
         };
         var raw = (new URLSearchParams(location.search).get("theme") || "").toLowerCase();
-        var theme = aliases[raw];
-        if (!theme) return;
+        var theme = aliases[raw] || "creator";
         document.documentElement.setAttribute("data-theme", theme);
+        if (theme === "creator") return;
+        var fontLink = document.getElementById("theme-fonts");
+        var cssLink = document.getElementById("theme-css");
+        if (fontLink) fontLink.parentNode.removeChild(fontLink);
+        if (cssLink) cssLink.parentNode.removeChild(cssLink);
         document.write('<link rel="stylesheet" href="' + fonts[theme] + '">');
         document.write('<link rel="stylesheet" href="/css/themes/' + theme + '.css">');
         var meta = document.querySelector('meta[name="theme-color"]');
@@ -126,7 +132,7 @@
         </div>
       </section>
 
-      <div class="theme-marquee" hidden>
+      <div class="theme-marquee">
         <div class="theme-marquee-track">
           <span>Restaurants</span>
           <span>Personal brands</span>
@@ -290,14 +296,6 @@
         <a href="mailto:danny@waxxbrandz.com">danny@waxxbrandz.com</a>
       </div>
     </footer>
-
-    <nav class="theme-switch" hidden aria-label="Visual directions">
-      <a href="/">Default</a>
-      <a href="/?theme=cinematic">A Cinematic</a>
-      <a href="/?theme=editorial">B Editorial</a>
-      <a href="/?theme=creator">C Creator</a>
-      <a href="/?theme=minimal">D Minimal</a>
-    </nav>
 
     <a class="mobile-cta js-offer" href="mailto:danny@waxxbrandz.com?subject=Free%20sample%20video">
       Get a free sample video

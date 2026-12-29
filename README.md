@@ -24,10 +24,12 @@ Then open http://127.0.0.1:4173
 
 ## Visual directions
 
-The default page is unchanged. Preview a direction with a query string:
+The default page is the Bold Creator look: black, electric lime, and oversized type.
 
-- `/variants/` picker
+The earlier directions stay available for reference. They are not linked on the page:
+
 - `/?theme=cinematic` or `/?theme=a`
 - `/?theme=editorial` or `/?theme=b`
 - `/?theme=creator` or `/?theme=c`
 - `/?theme=minimal` or `/?theme=d`
+- `/variants/` lists the same reference links

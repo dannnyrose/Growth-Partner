@@ -604,6 +604,14 @@ html[data-theme] .work-card[data-embed-state="fallback"] {
   min-height: 0;
 }
 
+html:not([data-theme="creator"]) .theme-marquee {
+  display: none !important;
+}
+
+.testimonials[hidden] {
+  display: none !important;
+}
+
 .service-card {
   padding: 24px;
 }
@@ -804,43 +812,8 @@ html[data-theme] .work-card[data-embed-state="fallback"] {
   }
 }
 
-.theme-switch {
-  position: fixed;
-  left: 12px;
-  bottom: calc(76px + env(safe-area-inset-bottom));
-  z-index: 45;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  max-width: calc(100% - 24px);
-  padding: 8px;
-  border-radius: 14px;
-  background: rgba(9, 9, 11, 0.88);
-  border: 1px solid rgba(244, 241, 234, 0.16);
-}
-
-.theme-switch[hidden],
 .theme-marquee[hidden] {
   display: none !important;
-}
-
-.theme-switch a {
-  color: #f4f1ea;
-  text-decoration: none;
-  font-size: 0.75rem;
-  padding: 6px 8px;
-  border-radius: 999px;
-}
-
-.theme-switch a[aria-current="page"] {
-  background: #ff4d1a;
-  color: #160804;
-}
-
-@media (min-width: 720px) {
-  .theme-switch {
-    bottom: 16px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

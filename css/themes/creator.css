@@ -4,7 +4,7 @@ html[data-theme="creator"] {
   --bg-card: #161616;
   --line: #f4f4f0;
   --text: #f7f7f2;
-  --muted: #c8c8be;
+  --muted: #d4d4ca;
   --accent: #d6ff3f;
   --accent-soft: #d6ff3f;
   --shadow: 8px 8px 0 #d6ff3f;
@@ -13,11 +13,28 @@ html[data-theme="creator"] {
   --font-body: "Space Grotesk", "Segoe UI", sans-serif;
 }
 
+html[data-theme="creator"] {
+  scroll-padding-top: 92px;
+}
+
 html[data-theme="creator"] body {
   background:
-    linear-gradient(180deg, rgba(214, 255, 63, 0.08), transparent 28%),
+    linear-gradient(180deg, rgba(214, 255, 63, 0.07), transparent 26%),
     #0b0b0b;
+  color: var(--text);
   font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+html[data-theme="creator"] .hero,
+html[data-theme="creator"] .work,
+html[data-theme="creator"] .cases,
+html[data-theme="creator"] .about,
+html[data-theme="creator"] .services,
+html[data-theme="creator"] .testimonials,
+html[data-theme="creator"] .contact {
+  scroll-margin-top: 92px;
 }
 
 html[data-theme="creator"] .site-header {
@@ -41,18 +58,39 @@ html[data-theme="creator"] h3,
 html[data-theme="creator"] .stat-card strong {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: 0.01em;
-  line-height: 0.88;
+  letter-spacing: 0.015em;
+  line-height: 0.94;
   text-transform: uppercase;
 }
 
 html[data-theme="creator"] .hero-name {
-  font-size: clamp(4.4rem, 20vw, 8.2rem);
+  font-size: clamp(3.8rem, 16vw, 7.4rem);
 }
 
 html[data-theme="creator"] .hero-role {
-  font-size: clamp(2.2rem, 9vw, 4rem);
+  font-size: clamp(2rem, 8vw, 3.6rem);
   color: #d6ff3f;
+}
+
+html[data-theme="creator"] h2 {
+  font-size: clamp(2.3rem, 7vw, 3.8rem);
+}
+
+html[data-theme="creator"] .hero-lead,
+html[data-theme="creator"] .section-lead,
+html[data-theme="creator"] .about-copy p,
+html[data-theme="creator"] .cta-note,
+html[data-theme="creator"] .case-card dd,
+html[data-theme="creator"] .service-card p,
+html[data-theme="creator"] .fallback-card p,
+html[data-theme="creator"] .hero-reel-label {
+  color: #d4d4ca;
+}
+
+html[data-theme="creator"] .hero-lead {
+  margin-top: 20px;
+  font-size: 1.08rem;
+  line-height: 1.55;
 }
 
 html[data-theme="creator"] .btn,
@@ -61,21 +99,33 @@ html[data-theme="creator"] .mobile-cta {
   border: 3px solid #0b0b0b;
   background: #d6ff3f;
   color: #0b0b0b;
-  box-shadow: 6px 6px 0 #f7f7f2;
+  box-shadow: 5px 5px 0 #f7f7f2;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  font-weight: 700;
 }
 
 html[data-theme="creator"] .btn:hover,
-html[data-theme="creator"] .btn:focus-visible {
+html[data-theme="creator"] .btn:focus-visible,
+html[data-theme="creator"] .mobile-cta:hover,
+html[data-theme="creator"] .mobile-cta:focus-visible {
   transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0 #f7f7f2;
+  box-shadow: 7px 7px 0 #f7f7f2;
+  background: #e4ff78;
+  color: #0b0b0b;
+}
+
+html[data-theme="creator"] .btn-small {
+  min-height: 42px;
+  padding: 0 12px;
+  font-size: 0.78rem;
 }
 
 html[data-theme="creator"] .work-card,
 html[data-theme="creator"] .service-card,
 html[data-theme="creator"] .stat-card,
 html[data-theme="creator"] .case-card,
+html[data-theme="creator"] .testimonial-card,
 html[data-theme="creator"] .contact-panel,
 html[data-theme="creator"] .contact-method,
 html[data-theme="creator"] .work-filter {
@@ -83,19 +133,38 @@ html[data-theme="creator"] .work-filter {
   border: 3px solid #f7f7f2;
 }
 
-html[data-theme="creator"] .stat-card:nth-child(1) {
-  transform: rotate(-1.2deg);
+html[data-theme="creator"] .work-card,
+html[data-theme="creator"] .service-card,
+html[data-theme="creator"] .stat-card,
+html[data-theme="creator"] .case-card,
+html[data-theme="creator"] .testimonial-card,
+html[data-theme="creator"] .contact-panel {
+  background: #141414;
+}
+
+html[data-theme="creator"] .stat-card {
+  padding: 22px 20px;
 }
 
 html[data-theme="creator"] .stat-card:nth-child(2) {
   background: #d6ff3f;
   color: #0b0b0b;
-  transform: rotate(1deg);
+  border-color: #d6ff3f;
 }
 
 html[data-theme="creator"] .stat-card:nth-child(2) .stat-label,
-html[data-theme="creator"] .stat-card:nth-child(2) span {
+html[data-theme="creator"] .stat-card:nth-child(2) span,
+html[data-theme="creator"] .stat-card:nth-child(2) strong {
   color: #0b0b0b;
+}
+
+html[data-theme="creator"] .stat-card .stat-label,
+html[data-theme="creator"] .stat-card span {
+  color: #d4d4ca;
+}
+
+html[data-theme="creator"] .category-list {
+  gap: 8px;
 }
 
 html[data-theme="creator"] .category-list li {
@@ -106,6 +175,18 @@ html[data-theme="creator"] .category-list li {
   transform: rotate(-2deg);
 }
 
+html[data-theme="creator"] .work-filter {
+  color: #f7f7f2;
+  background: #141414;
+}
+
+html[data-theme="creator"] .work-filter:hover,
+html[data-theme="creator"] .work-filter:focus-visible {
+  color: #0b0b0b;
+  background: #d6ff3f;
+  border-color: #d6ff3f;
+}
+
 html[data-theme="creator"] .work-filter.is-active {
   background: #d6ff3f;
   color: #0b0b0b;
@@ -114,11 +195,102 @@ html[data-theme="creator"] .work-filter.is-active {
 
 html[data-theme="creator"] .hero-reel {
   border: 3px solid #d6ff3f;
-  box-shadow: 10px 10px 0 #d6ff3f;
+  box-shadow: 8px 8px 0 #d6ff3f;
+  background: #111;
+}
+
+html[data-theme="creator"] .hero-reel-label {
+  padding: 12px 16px 10px;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 html[data-theme="creator"] .eyebrow {
   display: inline-block;
+  justify-self: start;
+  width: max-content;
+  max-width: 100%;
+  background: #d6ff3f;
+  color: #0b0b0b;
+  padding: 5px 9px;
+  letter-spacing: 0.08em;
+  transform: rotate(-2deg);
+}
+
+html[data-theme="creator"] .section-head {
+  gap: 14px;
+}
+
+html[data-theme="creator"] .section-lead {
+  margin-top: 2px;
+  max-width: 40rem;
+}
+
+html[data-theme="creator"] .about,
+html[data-theme="creator"] .work,
+html[data-theme="creator"] .services,
+html[data-theme="creator"] .contact,
+html[data-theme="creator"] .cases,
+html[data-theme="creator"] .testimonials {
+  padding: 64px 0;
+}
+
+html[data-theme="creator"] .stats {
+  padding: 28px 0 12px;
+}
+
+html[data-theme="creator"] .case-card h3,
+html[data-theme="creator"] .service-card h3,
+html[data-theme="creator"] .work-group-title,
+html[data-theme="creator"] .fallback-card h2,
+html[data-theme="creator"] .fallback-card h3 {
+  line-height: 0.96;
+}
+
+html[data-theme="creator"] .case-card dt,
+html[data-theme="creator"] .service-card .service-kicker {
+  color: #d6ff3f;
+}
+
+html[data-theme="creator"] .case-card dd {
+  line-height: 1.5;
+}
+
+html[data-theme="creator"] .contact-panel {
+  padding: 32px 24px 28px;
+  box-shadow: 8px 8px 0 #d6ff3f;
+}
+
+html[data-theme="creator"] .contact-panel h2 {
+  margin: 16px 0 16px;
+}
+
+html[data-theme="creator"] .contact-method {
+  background: #0f0f0f;
+  border-radius: 0;
+}
+
+html[data-theme="creator"] .contact-method span {
+  color: #d6ff3f;
+}
+
+html[data-theme="creator"] .contact-method strong {
+  color: #f7f7f2;
+}
+
+html[data-theme="creator"] .fallback-card {
+  gap: 12px;
+  min-height: 248px;
+  padding: 26px 20px 22px;
+  background:
+    linear-gradient(180deg, rgba(214, 255, 63, 0.1), transparent 42%),
+    #111;
+}
+
+html[data-theme="creator"] .fallback-card .fallback-kicker {
+  display: inline-block;
+  width: max-content;
   background: #d6ff3f;
   color: #0b0b0b;
   padding: 4px 8px;
@@ -126,8 +298,44 @@ html[data-theme="creator"] .eyebrow {
   transform: rotate(-2deg);
 }
 
-html[data-theme="creator"] .fallback-card {
-  background: #111;
+html[data-theme="creator"] .fallback-card h2,
+html[data-theme="creator"] .fallback-card h3 {
+  color: #f7f7f2;
+  font-size: clamp(2.2rem, 7vw, 3rem);
+}
+
+html[data-theme="creator"] .fallback-card .btn {
+  width: 100%;
+  margin-top: 6px;
+}
+
+html[data-theme="creator"] .work-card[data-embed-state="fallback"] {
+  min-height: 0;
+  box-shadow: 6px 6px 0 #d6ff3f;
+}
+
+html[data-theme="creator"] .work-link {
+  color: #d4d4ca;
+  border-top: 3px solid #f7f7f2;
+}
+
+html[data-theme="creator"] .embed-slot {
+  background: #0d0d0d;
+}
+
+html[data-theme="creator"] .testimonial-card blockquote {
+  margin: 0;
+  color: #f7f7f2;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+html[data-theme="creator"] .testimonial-meta span {
+  color: #d4d4ca;
+}
+
+html[data-theme="creator"] .testimonials[hidden] {
+  display: none !important;
 }
 
 html[data-theme="creator"] .theme-marquee {
@@ -136,22 +344,39 @@ html[data-theme="creator"] .theme-marquee {
   border-bottom: 3px solid #d6ff3f;
   background: #d6ff3f;
   color: #0b0b0b;
-  margin: 8px 0 0;
+  margin: 4px 0 0;
 }
 
 html[data-theme="creator"] .theme-marquee-track {
   display: flex;
   gap: 28px;
   width: max-content;
-  padding: 10px 0;
+  padding: 11px 0;
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 html[data-theme="creator"] .theme-marquee-track span::after {
   content: " ✦ ";
+}
+
+html[data-theme="creator"] .mobile-cta {
+  left: 12px;
+  right: 12px;
+  min-height: 56px;
+  box-shadow: 5px 5px 0 #f7f7f2;
+}
+
+html[data-theme="creator"] .site-footer {
+  border-top: 3px solid #d6ff3f;
+  color: #d4d4ca;
+}
+
+html[data-theme="creator"] :focus-visible {
+  outline: 3px solid #d6ff3f;
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -187,9 +412,100 @@ html[data-theme="creator"] .theme-marquee-track span::after {
   50% { transform: rotate(4deg); }
 }
 
+@media (max-width: 719px) {
+  html[data-theme="creator"] {
+    scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  html[data-theme="creator"] body {
+    padding-bottom: calc(120px + env(safe-area-inset-bottom));
+  }
+
+  html[data-theme="creator"] .work-card,
+  html[data-theme="creator"] .work-filter,
+  html[data-theme="creator"] .stat-card,
+  html[data-theme="creator"] .case-card,
+  html[data-theme="creator"] .contact-method,
+  html[data-theme="creator"] .contact-panel {
+    scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  html[data-theme="creator"] .wrap {
+    width: min(1120px, calc(100% - 28px));
+  }
+
+  html[data-theme="creator"] .header-inner {
+    gap: 10px;
+  }
+
+  html[data-theme="creator"] .hero {
+    padding: 24px 0 20px;
+  }
+
+  html[data-theme="creator"] .hero-name {
+    font-size: clamp(3.5rem, 18vw, 4.8rem);
+  }
+
+  html[data-theme="creator"] .hero-role {
+    font-size: clamp(1.9rem, 9.4vw, 2.6rem);
+  }
+
+  html[data-theme="creator"] .btn-small {
+    font-size: 0.7rem;
+    padding: 0 8px;
+    letter-spacing: 0.02em;
+  }
+
+  html[data-theme="creator"] .about,
+  html[data-theme="creator"] .work,
+  html[data-theme="creator"] .services,
+  html[data-theme="creator"] .contact,
+  html[data-theme="creator"] .cases,
+  html[data-theme="creator"] .testimonials {
+    padding: 48px 0;
+  }
+
+  html[data-theme="creator"] .contact-panel {
+    padding: 24px 16px 20px;
+    box-shadow: 6px 6px 0 #d6ff3f;
+  }
+
+  html[data-theme="creator"] .hero-reel {
+    box-shadow: 6px 6px 0 #d6ff3f;
+  }
+
+  html[data-theme="creator"] .category-list li {
+    transform: none;
+  }
+
+  html[data-theme="creator"] .mobile-cta.is-visible {
+    transform: none;
+  }
+}
+
+@media (min-width: 720px) {
+  html[data-theme="creator"] .stats-grid {
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  html[data-theme="creator"] .stat-card:nth-child(1) {
+    transform: rotate(-1deg);
+  }
+
+  html[data-theme="creator"] .stat-card:nth-child(2) {
+    transform: rotate(0.8deg);
+  }
+}
+
 @media (min-width: 960px) {
+  html[data-theme="creator"] .hero {
+    padding: 48px 0 32px;
+  }
+
   html[data-theme="creator"] .hero-grid {
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 40px;
     align-items: center;
   }
 }

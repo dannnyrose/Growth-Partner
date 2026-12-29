@@ -545,7 +545,7 @@
       const heroCtaGone = rect.bottom < 8;
       const contactRect = contact ? contact.getBoundingClientRect() : null;
       const contactOnScreen = Boolean(
-        contactRect && contactRect.top < window.innerHeight - 96 && contactRect.bottom > 80
+        contactRect && contactRect.top < window.innerHeight - 140 && contactRect.bottom > 80
       );
       cta.classList.toggle("is-visible", heroCtaGone && !contactOnScreen);
     };
