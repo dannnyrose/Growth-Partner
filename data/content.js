@@ -5,20 +5,21 @@
  * case cards, the hero reel, and testimonials.
  *
  * Featured videos
- * - `featuredGroups` controls the work section. Reorder groups or items to
- *   change what visitors see first.
- * - Keep the first group as the main featured set.
- * - Add a new reel by copying an object and filling in `permalink`.
- * - `permalink` must be a canonical Instagram URL:
+ * - `videos` is the single work grid. Reorder items to change what visitors
+ *   see first. Add a reel by copying an object.
+ * - The grid is built to grow to about 20 videos from this list.
+ * - Instagram items use `permalink`:
  *     https://www.instagram.com/reel/SHORTCODE/
  *     or https://www.instagram.com/p/SHORTCODE/
- * - `views`: leave null to hide the badge. Set a string like "1.2M" when you
- *   have a real count. Never invent a number.
+ * - Add `poster` when a local thumbnail is available.
+ * - Set `ageRestricted: true` when Instagram blocks the embed. Those tiles
+ *   open Instagram instead of the lightbox.
+ * - Self-hosted items use `src`, `poster`, and `label`.
+ * - `views` is unused on the page. Leave it null. Never invent a number.
  *
  * Hero reel
  * - `heroReel.permalink` is the large playable reel near the top.
- * - The current reel is a placeholder. Swap the permalink when Danny sends
- *   the video that should lead the page.
+ * - Swap only this permalink when the featured video changes.
  * - Use a reel that Instagram allows to embed. The default Bold Creator page
  *   and the reference themes all read this same field.
  *
@@ -43,11 +44,12 @@
  */
 window.SITE_CONTENT = {
   offer: {
-    cta: "Get a free sample video",
-    reassurance:
-      "One free video about your biggest struggle.",
+    cta: "Book a free 10-min strategy session",
+    ctaShort: "Free strategy call",
+    ctaHeaderShort: "Free session",
+    reassurance: "Quick call. Pick my brain. Leave with a game plan.",
     mailto:
-      "mailto:danny@waxxbrandz.com?subject=Free%20sample%20video&body=Hi%20Danny%2C%20I%27d%20like%20the%20free%20sample%20video.%20My%20biggest%20struggle%20right%20now%20is%3A%20",
+      "mailto:danny@waxxbrandz.com?subject=Free%20strategy%20session&body=Hi%20Danny%2C%20I%27d%20like%20to%20book%20a%20free%2010-minute%20strategy%20session.",
   },
 
   heroReel: {
@@ -109,60 +111,63 @@ window.SITE_CONTENT = {
 
   testimonials: [],
 
-  featuredGroups: [
+  videos: [
     {
-      id: "featured",
-      label: "Featured",
-      items: [
-        {
-          permalink: "https://www.instagram.com/reel/DhWFtHevso-/",
-          views: null,
-        },
-        {
-          permalink: "https://www.instagram.com/reel/DfD8WXnMSWF/",
-          views: null,
-        },
-        {
-          permalink: "https://www.instagram.com/reel/DbUAMzqy0OA/",
-          views: null,
-        },
-        {
-          permalink: "https://www.instagram.com/reel/DecPc33TpbX/",
-          views: null,
-        },
-        {
-          // Resolved from https://www.instagram.com/share/EUEU2h6aF
-          permalink: "https://www.instagram.com/reel/DhR2fsAN4zm/",
-          views: null,
-        },
-        {
-          // Resolved from https://www.instagram.com/share/GIFptp0_2
-          permalink: "https://www.instagram.com/reel/DfTKjJLNxUF/",
-          views: null,
-        },
-      ],
+      label: "Product Showcase",
+      src: "/assets/videos/product-showcase.mp4",
+      poster: "/assets/videos/product-showcase-thumb.jpg",
     },
     {
-      id: "personal-brands",
-      label: "Personal Brands & Entrepreneurs",
-      items: [
-        {
-          permalink: "https://www.instagram.com/reel/Dhgok6UzNsk/",
-          views: null,
-        },
-        {
-          permalink: "https://www.instagram.com/reel/DdK-qKQBhYT/",
-          views: null,
-        },
-        {
-          permalink: "https://www.instagram.com/reel/DQccAWPAXDS/",
-          views: null,
-        },
-        {
-          permalink: "https://www.instagram.com/reel/DdC22cEoka9/",
-          views: null,
-        },
-      ],
+      permalink: "https://www.instagram.com/reel/DhWFtHevso-/",
+      views: null,
+      ageRestricted: true,
+    },
+    {
+      permalink: "https://www.instagram.com/reel/DfD8WXnMSWF/",
+      views: null,
+      ageRestricted: true,
+    },
+    {
+      permalink: "https://www.instagram.com/reel/DbUAMzqy0OA/",
+      poster: "/assets/videos/ig-DbUAMzqy0OA.jpg",
+      views: null,
+    },
+    {
+      permalink: "https://www.instagram.com/reel/DecPc33TpbX/",
+      views: null,
+      ageRestricted: true,
+    },
+    {
+      // Resolved from https://www.instagram.com/share/EUEU2h6aF
+      permalink: "https://www.instagram.com/reel/DhR2fsAN4zm/",
+      views: null,
+      ageRestricted: true,
+    },
+    {
+      // Resolved from https://www.instagram.com/share/GIFptp0_2
+      permalink: "https://www.instagram.com/reel/DfTKjJLNxUF/",
+      views: null,
+      ageRestricted: true,
+    },
+    {
+      permalink: "https://www.instagram.com/reel/Dhgok6UzNsk/",
+      poster: "/assets/videos/ig-Dhgok6UzNsk.jpg",
+      views: null,
+    },
+    {
+      permalink: "https://www.instagram.com/reel/DdK-qKQBhYT/",
+      poster: "/assets/videos/ig-DdK-qKQBhYT.jpg",
+      views: null,
+    },
+    {
+      permalink: "https://www.instagram.com/reel/DQccAWPAXDS/",
+      poster: "/assets/videos/ig-DQccAWPAXDS.jpg",
+      views: null,
+    },
+    {
+      permalink: "https://www.instagram.com/reel/DdC22cEoka9/",
+      poster: "/assets/videos/ig-DdC22cEoka9.jpg",
+      views: null,
     },
   ],
 };

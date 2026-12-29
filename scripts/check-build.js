@@ -14,6 +14,14 @@ const required = [
   "data/content.js",
   "favicon.svg",
   "og.jpg",
+  "assets/videos/product-showcase.mp4",
+  "assets/videos/product-showcase-poster.jpg",
+  "assets/videos/product-showcase-thumb.jpg",
+  "assets/videos/ig-DbUAMzqy0OA.jpg",
+  "assets/videos/ig-Dhgok6UzNsk.jpg",
+  "assets/videos/ig-DdK-qKQBhYT.jpg",
+  "assets/videos/ig-DQccAWPAXDS.jpg",
+  "assets/videos/ig-DdC22cEoka9.jpg",
 ];
 
 const missing = required.filter((file) => !fs.existsSync(path.join(__dirname, "..", file)));
@@ -29,8 +37,8 @@ if (!content.includes("window.SITE_CONTENT")) {
   process.exit(1);
 }
 
-if (!content.includes("featuredGroups")) {
-  console.error("data/content.js must define featuredGroups");
+if (!content.includes("videos")) {
+  console.error("data/content.js must define videos");
   process.exit(1);
 }
 

@@ -117,8 +117,13 @@ html[data-theme="creator"] .mobile-cta:focus-visible {
 
 html[data-theme="creator"] .btn-small {
   min-height: 42px;
-  padding: 0 12px;
+  padding: 8px 12px;
   font-size: 0.78rem;
+}
+
+html[data-theme="creator"] .btn {
+  white-space: normal;
+  line-height: 1.15;
 }
 
 html[data-theme="creator"] .work-card,
@@ -128,7 +133,10 @@ html[data-theme="creator"] .case-card,
 html[data-theme="creator"] .testimonial-card,
 html[data-theme="creator"] .contact-panel,
 html[data-theme="creator"] .contact-method,
-html[data-theme="creator"] .work-filter {
+html[data-theme="creator"] .work-filter,
+html[data-theme="creator"] .work-thumb-frame,
+html[data-theme="creator"] .reel-lightbox-dialog,
+html[data-theme="creator"] .reel-lightbox-close {
   border-radius: 0;
   border: 3px solid #f7f7f2;
 }
@@ -196,7 +204,8 @@ html[data-theme="creator"] .work-filter.is-active {
 html[data-theme="creator"] .hero-reel {
   border: 3px solid #d6ff3f;
   box-shadow: 8px 8px 0 #d6ff3f;
-  background: #111;
+  background: #000;
+  overflow: hidden;
 }
 
 html[data-theme="creator"] .hero-reel-label {
@@ -314,6 +323,48 @@ html[data-theme="creator"] .work-card[data-embed-state="fallback"] {
   box-shadow: 6px 6px 0 #d6ff3f;
 }
 
+html[data-theme="creator"] .work-thumb-frame {
+  background:
+    linear-gradient(180deg, rgba(214, 255, 63, 0.16), transparent 46%),
+    #111;
+  box-shadow: 4px 4px 0 #d6ff3f;
+}
+
+html[data-theme="creator"] .work-thumb-play {
+  border-radius: 0;
+  background: #d6ff3f;
+  box-shadow: 3px 3px 0 #f7f7f2;
+}
+
+html[data-theme="creator"] .work-thumb-play::before {
+  border-color: transparent transparent transparent #0b0b0b;
+}
+
+html[data-theme="creator"] .work-thumb-label {
+  color: #f7f7f2;
+  font-weight: 700;
+}
+
+html[data-theme="creator"] .reel-lightbox-dialog {
+  background: #141414;
+  box-shadow: 8px 8px 0 #d6ff3f;
+}
+
+html[data-theme="creator"] .reel-lightbox-kicker {
+  display: inline-block;
+  width: max-content;
+  background: #d6ff3f;
+  color: #0b0b0b;
+  padding: 4px 8px;
+}
+
+html[data-theme="creator"] .reel-lightbox-close {
+  background: #d6ff3f;
+  color: #0b0b0b;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
 html[data-theme="creator"] .work-link {
   color: #d4d4ca;
   border-top: 3px solid #f7f7f2;
@@ -422,6 +473,7 @@ html[data-theme="creator"] :focus-visible {
   }
 
   html[data-theme="creator"] .work-card,
+  html[data-theme="creator"] .work-thumb,
   html[data-theme="creator"] .work-filter,
   html[data-theme="creator"] .stat-card,
   html[data-theme="creator"] .case-card,
